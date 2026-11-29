@@ -67,7 +67,7 @@ func begin_drag():
 		tween.tween_property(sprite,'scale',Vector2(1.2,1.2),0.2).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
+	if event is InputEventMouseButton and event.button_index == 1:
 		if event.pressed and !is_dragged and draggable and Main.object_dragged == null:
 			var new_drag_area : PackedVector2Array
 			for point in drag_area:

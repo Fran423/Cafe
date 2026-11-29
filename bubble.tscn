@@ -114,6 +114,7 @@ visible_ratio = 0.0
 
 [node name="DialogueSFX" type="AudioStreamPlayer" parent="." unique_id=2036580731]
 stream = SubResource("AudioStreamRandomizer_4a276")
+bus = &"SFX"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1764342429]
 libraries/ = SubResource("AnimationLibrary_05jx6")

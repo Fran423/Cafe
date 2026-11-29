@@ -1,11 +1,14 @@
 extends Node2D
 
 var perfect_order : Array[Dictionary] = [{
+	'order name' = 'Cappuccino',
 	'coffee' = ['normal'],
 	'type' = 'Cup',
 	'extras' = ['Milk'],
-	'ice' = false
 }]
+var patience_running : bool = false
+var max_patience : float = 40
+var patience_left : float = 40
 var food_ordered : Array = [
 	'Croissant',
 	'Tomato toast']
@@ -37,12 +40,12 @@ var dialogue_script : Dictionary[String,Array] = {
 	
 	'clarification' = [{
 		'side' = 0,
-		'text' = 'A Cappuccino?',
+		'text' = 'Could you repeat your order?',
 		'pitch' = 1
 		},
 		{
 		'side' = 1,
-		'text' = 'Yeah. Have you never prepared one? It\'s just 1 coffee and 1 milk!',
+		'text' = 'A Cappuccino, please. Also a Croissant and a Tomato toast.',
 		'pitch' = 1
 		}],
 	
@@ -109,18 +112,108 @@ var dialogue_script : Dictionary[String,Array] = {
 	]
 }
 signal dialogue_composed
+@onready var letter = load_json("res://letter.json")
+@onready var guion = load_json("res://default_script.json")
+@onready var sprite_paths : Dictionary = load_json("res://costumers/character_handler.json")
+var key : String = 'Ton'
+
+var breath_speed : float = 1
+var breath_amount : float = 20
+var breath_time : float = 0
+
+func change_sprite(expression):
+	var body = load(sprite_paths[key][expression]['body'])
+	var face = load(sprite_paths[key][expression]['head'])
+	$Body.texture = body
+	$Button.texture_normal = face
+	body = body.get_image()
+	face = face.get_image()
+	var bitmap = BitMap.new()
+	bitmap.create_from_image_alpha(face,0.1)
+	$Button.texture_click_mask = bitmap
+
+func load_json(path: String) -> Dictionary:
+	var file = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("No se pudo abrir el archivo: " + path)
+		return {}
+	var content = file.get_as_text()
+	file.close()
+	var data = JSON.parse_string(content)
+	if data is Dictionary:
+		return data
+	push_error("El JSON no contiene un Dictionary válido")
+	return {}
 
 func entered_counter(textbox,reader):
+	for order_num in randi_range(1,1):
+		perfect_order.append(
+			{'order name' = 'Cappuccino', 
+			'coffee' = 'normal', 
+			'type' = 'Cup', 
+			'extras' = 'Milk'}
+			)
+		var bases = []
+		var extras = []
+		if randi_range(0,1) == 0:
+			bases = letter['bases'].keys().pick_random()
+			extras = letter['extras'].keys().pick_random()
+			perfect_order[order_num]['order name'] = str(extras,' ',bases)
+			bases = letter['bases'][bases]
+			extras = letter['extras'][extras]
+			
+		else:
+			var special = letter['specials'].values().pick_random()
+			for i in special:
+				if i in ['normal','cosmic']:
+					bases.append(str(i))
+				else:
+					extras.append(str(i))
+		var final_order : Array
+		for i in bases:
+			final_order.append(i)
+		for i in extras:
+			final_order.append(i)
+		if final_order in letter['specials'].values():
+			for i in letter['specials']:
+				if letter['specials'][i] == final_order:
+					perfect_order[order_num]['order name'] = i
+					break
+		print(perfect_order[order_num]['order name'])
+		perfect_order[order_num]['coffee'] = bases
+		perfect_order[order_num]['extras'] = extras
+		perfect_order[order_num]['type'] = 'Cup'
+	if randi_range(0,1) == 1:
+		give_credentials()
+	change_sprite('neutral')
+	$Button.disabled = false
+	$PatienceBar.max_value = max_patience
+	$PatienceBar.indeterminate = false
+	patience_running = true
 	connect('dialogue_composed',textbox.new_bubble)
 	textbox.connect('box_clicked',box_clicked)
 	textbox.connect('bubble_advanced',next_bubble)
-	reader.connect('credentials_rejected',rejected)
+	reader.connect('credentials_read',read_credentials)
 	await get_tree().process_frame
+	build_script()
 	next_dialogue('greetings')
+
+func build_script():
+	var greeting : String = guion["greetings"].pick_random()
+	var single_order : String = guion["single order"].pick_random()
+	var punchline : String = guion["punch"].pick_random()
+	dialogue_script['greetings'][0]['text'] = greeting
+	if perfect_order[0]['order name'][0].to_upper() in 'AEIOU' and single_order.to_upper()[single_order.length()-1] == 'A':
+		single_order += 'n '
+	else:
+		single_order += ' '
+	dialogue_script['greetings'][1]['text'] = str(single_order, perfect_order[0]['order name'],punchline)
+	dialogue_script['clarification'][1]['text'] = str(single_order, perfect_order[0]['order name'],punchline)
 
 func box_clicked():
 	if !credentials_given and !dialogues_said.has('credentials rejected'):
 		next_dialogue('credential question')
+		patience_left += 3
 	elif credentials_rejected and !dialogues_said.has('credentials rejected'):
 		next_dialogue('credentials rejected')
 	elif !dialogues_said.has('clarification'):
@@ -129,24 +222,49 @@ func box_clicked():
 func next_dialogue(dialogue_alias : String):
 	dialogue_composed.emit(dialogue_script[dialogue_alias])
 	dialogues_said.append(dialogue_alias)
+	if !$Animations.is_playing():
+		$Animations.play("Bob head")
+		await $Animations.animation_finished
+		breath_time = 0
 	
 func _ready() -> void:
+	position.x = -500
+	create_tween().tween_property(self,'position:x',512,2).set_trans(Tween.TRANS_BACK)
+	
+	patience_running = true
+	await get_tree().create_timer(2,false).timeout
+	
+	patience_left = max_patience
+	perfect_order.clear()
 	get_tree().current_scene.new_costumer_on_counter(self)
+
+func _process(delta: float) -> void:
+	if patience_running:
+		patience_left -= delta
+		if patience_left <= -0.1:
+			deliver([],[])
+			
+	$PatienceBar.value = patience_left
+	if patience_running:
+		breath_time += delta*breath_speed
+	$Button.position.y = sin(breath_time)*breath_amount - 320
+	$Body.position.y = lerp($Body.position.y,$Button.position.y+320,delta)
+
 func next_bubble(dialogue : Dictionary):
 	if dialogue.has('action'):
 		call(dialogue['action'])
 
 func leave_rejected():
 	$Button.disabled = true
-	get_tree().current_scene.costumer_left()
-	await get_tree().create_timer(1,false).timeout
+	get_tree().current_scene.costumer_left(self,false)
+	await get_tree().create_timer(1.2,false).timeout
 	create_tween().tween_property(self,'position:x',-500,2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	await get_tree().create_timer(2,false).timeout
 	queue_free()
 func leave_served():
 	$Button.disabled = true
-	get_tree().current_scene.costumer_left()
-	await get_tree().create_timer(1,false).timeout
+	get_tree().current_scene.costumer_left(self,true)
+	await get_tree().create_timer(1.2,false).timeout
 	create_tween().tween_property(self,'position:x',1652,2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 	await get_tree().create_timer(2,false).timeout
 	queue_free()
@@ -161,65 +279,33 @@ func give_credentials():
 	card.legit = legit
 	get_parent().call_deferred('add_child',card)
 
-func rejected():
-	credentials_rejected = true
+func read_credentials(result):
+	credentials_rejected = !result
+	get_tree().current_scene.costumer_checked = true
 
 func deliver(orders : Array[Dictionary],food : Array):
+	patience_running = 0
+	$Animations.play("Jump")
+	breath_time = 0
+	if card:
+		card.queue_free()
+	$Button.material.set_shader_parameter('active',false)
 	if orders.is_empty() and food.is_empty():
 		next_dialogue('leave rejected')
+		$AudioReject.play()
 	else:
-		var mark = grade(orders,food)
-		if mark <= 50:
-			next_dialogue('leave bad')
-		elif mark < 100:
-			next_dialogue('leave mid')
-		else:
+		var mark : bool = grade(orders,food)
+		if mark:
 			next_dialogue('leave good')
-
-func grade(order_delivered : Array[Dictionary], food_delivered : Array) -> int:
-	var max_points : float = 0
-	var points : float = 0
-	var final_price : float = 0
-	for current_perfect_order in perfect_order:
-		if order_delivered.is_empty() and !perfect_order.is_empty():
-			max_points += pesos['coffee']
-			break
-		var current_delivered_order : Dictionary = order_delivered[perfect_order.find(current_perfect_order)]
-		#coffee
-		if current_perfect_order['coffee'].size() == current_delivered_order['coffee'].size():
-			for type in current_perfect_order['coffee']:
-				max_points += pesos['coffee']
-				if type in current_delivered_order['coffee']:
-					points += pesos['coffee']
+			$AudioCorrect.play()
 		else:
-			max_points += pesos['coffee']
+			next_dialogue('leave bad')
+			$AudioMistake.play()
+			
 
-		#extras
-		for extra in current_perfect_order['extras']:
-			max_points += pesos['extras']
-			if extra in current_delivered_order['extras']:
-				points += pesos['extras']
-		
-		max_points += pesos['ice']
-		if current_perfect_order['ice'] == current_delivered_order['ice']:
-			points += pesos['ice']
-		
-		#type
-		max_points += pesos['type']
-		if current_perfect_order['type'] == current_delivered_order['type']:
-			points += pesos['type']
-	#amount of cups
-	if order_delivered.size() != perfect_order.size():
-		max_points *= 2
-	#extra food
-	for food in food_ordered:
-		if food_delivered.is_empty() and !food_ordered.is_empty():
-			max_points += pesos['food']
-			break
-		max_points += pesos['food']
-		if food in food_delivered:
-			points += pesos['food']
-	
+func grade(order_delivered : Array[Dictionary], food_delivered : Array) -> bool:
+	var final_price : float = 0
+	 
 	#final price
 	for order in perfect_order:
 		match order['coffee']:
@@ -230,11 +316,32 @@ func grade(order_delivered : Array[Dictionary], food_delivered : Array) -> int:
 		for food in food_ordered:
 			final_price += Main.prices['Food']
 	final_price *= 1.2
-	var price_paid = final_price*(points/max_points)
+	for i : Dictionary in perfect_order:
+		i.erase('order name')
+	var price_paid : float
+	#checks every type of coffee and returns false if the amount of that type doesn't match with the order delivered
+	if order_delivered.size() != perfect_order.size():
+		price_paid = 0
+		pay(price_paid)
+		return false
+	for i in range(order_delivered.size()):
+		for x in perfect_order[i]['coffee']:
+			if order_delivered[i]['coffee'].count(x) != perfect_order[i]['coffee'].count(x):
+				price_paid = 0
+				pay(price_paid)
+				return false
+		if perfect_order[i]['type'] != order_delivered[i]['type']:
+			price_paid = 0
+			pay(price_paid)
+			return false
+		for x in perfect_order[i]['extras']:
+			if order_delivered[i]['extras'].count(x) != perfect_order[i]['extras'].count(x):
+				price_paid = 0
+				pay(price_paid)
+				return false
+	price_paid = final_price
 	pay(price_paid)
-	var final_grade : int = int(points/max_points*100)
-	$Button/Label.text = str(final_grade,'%')
-	return final_grade
+	return true
 
 func pay(price):
 	
@@ -244,3 +351,9 @@ func pay(price):
 
 func _on_button_pressed() -> void:
 	get_tree().current_scene.deliver_pressed(self)
+	
+func _on_button_mouse_entered() -> void:
+	if !$Button.disabled:
+		$Button.material.set_shader_parameter('active',true)
+func _on_button_mouse_exited() -> void:
+	$Button.material.set_shader_parameter('active',false)

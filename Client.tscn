@@ -1,27 +1,168 @@
 [gd_scene format=3 uid="uid://dvbhlfhtm5nug"]
 
 [ext_resource type="Script" uid="uid://bilxjjyrb8r7s" path="res://client.gd" id="1_dsyj5"]
+[ext_resource type="Texture2D" uid="uid://cg8p7udjwbpws" path="res://costumers/mystery1.png" id="2_xoegg"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="3_gx7ox"]
+[ext_resource type="Texture2D" uid="uid://b5jk2nm2qv7aj" path="res://costumers/mysteryhead.png" id="4_5crva"]
+[ext_resource type="AudioStream" uid="uid://dsle32nl8juo0" path="res://sfx/2-132. Sfx - Sparkle Impact.mp3" id="5_5crva"]
+[ext_resource type="AudioStream" uid="uid://ce7wuuchgi73q" path="res://sfx/2-022. Sfx - Bit Fail.mp3" id="6_76nni"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_76nni"]
+shader = ExtResource("3_gx7ox")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 6.000000285
+shader_parameter/alpha_threshold = 0.0
+shader_parameter/eight_way = false
+shader_parameter/softness = 0.0
+shader_parameter/active = false
+
+[sub_resource type="Animation" id="Animation_5crva"]
+resource_name = "Bob head"
+length = 0.8
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(-300, 0, 0, 0.1, 0, -340, -0.1, 0, 0.1, 0, -310, -0.1, 0, 0.1, 0, -330, -0.1, 0, 0.1, 0, -320, -0.1, 0, 0.1, 0),
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+}
+
+[sub_resource type="Animation" id="Animation_xoegg"]
+resource_name = "Jump"
+length = 1.05
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0, 0, -50, -0.2, 0, 0.2, 0, 0, 0, 0, 0, 0, -25, -0.1, 0, 0.1, 0, 0, 0, 0, 0, 0, -10, -0.05, 0, 0.05, 0, 0, -0.012499988, -1.6666667, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.75, 0.9, 0.975, 1.05)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 2),
+"points": PackedFloat32Array(-320, -0.25, 0, 0, 0, -370, -0.2, 0, 0.2, 0, -320, 0, 0, 0, 0, -345, -0.1, 0, 0.1, 0, -320, 0, 0, 0, 0, -330, -0.05, 0, 0.05, 0, -320, -0.012499988, -1.6666667, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.75, 0.9, 0.975, 1.05)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PatienceBar:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gx7ox"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Button:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-320, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PatienceBar:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5crva"]
+_data = {
+&"Bob head": SubResource("Animation_5crva"),
+&"Jump": SubResource("Animation_xoegg"),
+&"RESET": SubResource("Animation_gx7ox")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a68y3"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("5_5crva")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5wh8f"]
+streams_count = 1
+stream_0/stream = ExtResource("6_76nni")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_76nni"]
+streams_count = 1
+stream_0/stream = ExtResource("6_76nni")
 
 [node name="Costumer" type="Node2D" unique_id=584681569]
 script = ExtResource("1_dsyj5")
 
-[node name="Button" type="Button" parent="." unique_id=698477952]
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
+[node name="PatienceBar" type="ProgressBar" parent="." unique_id=1121521240]
+offset_left = -200.0
+offset_top = -192.0
+offset_right = 200.0
+offset_bottom = -152.0
+value = 100.0
+show_percentage = false
+indeterminate = true
+editor_preview_indeterminate = false
 
-[node name="Label" type="Label" parent="Button" unique_id=718390551]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 128.0
-offset_right = 120.0
-offset_bottom = 151.0
-theme_override_font_sizes/font_size = 32
-text = "100%"
-horizontal_alignment = 1
+[node name="Body" type="Sprite2D" parent="." unique_id=1190994055]
+texture = ExtResource("2_xoegg")
 
-[node name="Label2" type="Label" parent="Button" unique_id=1969662901]
+[node name="Button" type="TextureButton" parent="." unique_id=1321705463]
+material = SubResource("ShaderMaterial_76nni")
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+disabled = true
+texture_normal = ExtResource("4_5crva")
+
+[node name="Label2" type="Label" parent="Button" unique_id=594418541]
 visible = false
 layout_mode = 0
 offset_left = -232.0
@@ -32,4 +173,21 @@ theme_override_font_sizes/font_size = 32
 text = "normal coffee, cup, no extras, with ice"
 horizontal_alignment = 1
 
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=1772077273]
+libraries/ = SubResource("AnimationLibrary_5crva")
+
+[node name="AudioCorrect" type="AudioStreamPlayer" parent="." unique_id=2037423689]
+stream = SubResource("AudioStreamRandomizer_a68y3")
+bus = &"Diegetic SFX"
+
+[node name="AudioMistake" type="AudioStreamPlayer" parent="." unique_id=528715767]
+stream = SubResource("AudioStreamRandomizer_5wh8f")
+bus = &"Diegetic SFX"
+
+[node name="AudioReject" type="AudioStreamPlayer" parent="." unique_id=1500663025]
+stream = SubResource("AudioStreamRandomizer_76nni")
+bus = &"Diegetic SFX"
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

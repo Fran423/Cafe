@@ -14,7 +14,7 @@ func return_to_og_location():
 	scale_tween.tween_property($Sprite,'scale',Vector2(1,1),0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 func use(destination : Node):
-	if !destination.coffee['extras'].has('Milk'):
+	if destination.coffee['extras'].count('Milk') < 3:
 		destination.coffee['extras'].append('Milk')
 		var tween = create_tween()
 		tween.tween_property(self,'position',destination.global_position,0.1)

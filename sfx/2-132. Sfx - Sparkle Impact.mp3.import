@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsle32nl8juo0"
+path="res://.godot/imported/2-132. Sfx - Sparkle Impact.mp3-812c0abc225aa7195cd5cee4095740e0.mp3str"
+
+[deps]
+
+source_file="res://sfx/2-132. Sfx - Sparkle Impact.mp3"
+dest_files=["res://.godot/imported/2-132. Sfx - Sparkle Impact.mp3-812c0abc225aa7195cd5cee4095740e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

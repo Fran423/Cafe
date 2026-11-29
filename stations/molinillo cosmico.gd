@@ -10,6 +10,7 @@ func place(object):
 	object.global_position = global_position+Vector2(0,-50)
 	if object.coffee == '':
 		object.global_position = global_position+Vector2(0,-50)
+		$AudioGrindGrains.play()
 		get_tree().current_scene.notifier(str(price),-1,global_position,'Kitchen')
 	else:
 		get_tree().current_scene.notifier('Filter is full!',0,global_position,'Kitchen')

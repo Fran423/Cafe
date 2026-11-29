@@ -5,6 +5,11 @@ script/source = "extends Label
 
 @export var added_position : Vector2
 @onready var og_pos : Vector2 = global_position
+var lifetime : float = 1
+
+func _ready() -> void:
+	$AnimationPlayer.speed_scale = 1/lifetime
+	$AnimationPlayer.play(\"notify\")
 func _process(_delta: float) -> void:
 	global_position = og_pos + added_position - Vector2(size/2)
 
@@ -84,4 +89,3 @@ script = SubResource("GDScript_gk8rk")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1757861052]
 libraries/ = SubResource("AnimationLibrary_pfrp7")
-autoplay = &"notify"

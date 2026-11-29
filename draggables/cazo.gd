@@ -12,11 +12,12 @@ func _ready() -> void:
 	dragging_component.original_location = global_position
 	
 func return_to_og_location():
-	var tween = create_tween()
+	var tween : Tween = create_tween()
 	tween.tween_property(self,'position',dragging_component.original_location,get_process_delta_time()*dragging_component.return_delay)
 	var scale_tween = create_tween()
 	scale_tween.tween_property($Sprite,'scale',Vector2(1,1),0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	
+	await tween.finished
+	update_area()
 func compress():
 	compressed += 1
 
@@ -27,7 +28,7 @@ func use(destination : Node):
 			if destination.name == 'MolinilloCafe' and coffee != 'normal':
 				coffee = 'normal'
 			elif destination.name == 'MolinilloCosmico':
-				coffee = 'cosmico'
+				coffee = 'cosmic'
 			elif destination.name == 'Cafetera':
 				destination.add(coffee)
 		else:

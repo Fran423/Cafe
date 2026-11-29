@@ -47,7 +47,7 @@ var letter : Dictionary[String,Array] = {
 		'Strong: +2 alcohol'],
 	'Specials' = [
 		'Kopi Jahe: 1 shot [color=SADDLE_BROWN]normal coffee[/color] + 1 pepper + 1 ginger',
-		'Cold brew: 1 shot [color=SADDLE_BROWN]normal coffee[/color] + 1 ice + 1 ginger',
+		'Cold Brew: 1 shot [color=SADDLE_BROWN]normal coffee[/color] + 1 ice + 1 ginger',
 		'Cappuccino: 1 shot [color=SADDLE_BROWN]normal coffee[/color] + 1 milk',
 		'Latte: 1 shot [color=SADDLE_BROWN]normal coffee[/color] + 2 milk',
 		'Cortado: 2 shots [color=SADDLE_BROWN]normal coffee[/color] + 1 milk',

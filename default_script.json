@@ -1,0 +1,30 @@
+
+{
+	"greetings": [
+			"Hi.",
+			"Hello.",
+			"Greetings.",
+			"I like this atmosphere!",
+			"Hey.",
+			"...",
+			"Make it quick. I have business to do."
+	],
+	"single order": [
+		"Put me a",
+		"Make me a",
+		"I would like a",
+		"I'm feeling in the mood for some",
+		"just a",
+		"Uh... one"
+	],
+	"punch" : [
+		", please?",
+		", if you'd like.",
+		".",
+		", please.",
+		", i think.",
+		"... Yeah.",
+		"...",
+		", will ya?",
+		" if it's not much problem."
+	],}

@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://c0i1ykdu8755a"]
 
 [ext_resource type="Script" uid="uid://bix7h3j1vya74" path="res://stations/molinillo cosmico.gd" id="1_eey3b"]
+[ext_resource type="AudioStream" uid="uid://dbv3x246be6ff" path="res://sfx/sand-walk-106366.mp3" id="2_hy62n"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6ctqh"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("2_hy62n")
 
 [node name="MolinilloCosmico" type="Node2D" unique_id=188922893]
 z_index = -1
@@ -19,3 +25,7 @@ offset_top = -32.0
 offset_right = 30.0
 offset_bottom = -9.0
 text = "cosmic"
+
+[node name="AudioGrindGrains" type="AudioStreamPlayer" parent="." unique_id=280335949]
+stream = SubResource("AudioStreamRandomizer_6ctqh")
+bus = &"SFX"

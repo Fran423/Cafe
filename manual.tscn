@@ -191,6 +191,7 @@ libraries/ = SubResource("AnimationLibrary_jl51j")
 
 [node name="FlipPage" type="AudioStreamPlayer" parent="." unique_id=286036575]
 stream = SubResource("AudioStreamRandomizer_6ryxh")
+bus = &"SFX"
 
 [connection signal="pressed" from="CloseTracker" to="." method="_on_close_tracker_pressed"]
 [connection signal="tab_changed" from="TabBar" to="." method="_on_tab_bar_tab_changed"]

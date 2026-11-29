@@ -8,8 +8,7 @@ var original_pos : Vector2
 var coffee : Dictionary = {
 	'coffee' = [],
 	'type' = [],
-	'extras' = [],
-	'ice' = false
+	'extras' = []
 }
 signal original_position_changed
 func _physics_process(delta: float) -> void:
@@ -27,11 +26,11 @@ func change_pos(pos):
 
 func place(object):
 	if object.name == 'Hielo':
-		if !coffee['ice']:
+		if coffee['extras'].count('Ice') < 2:
 			get_tree().current_scene.notifier(str(object.price),-1,global_position,'Kitchen')
-			coffee['ice'] = true
+			coffee['extras'].append('Ice')
 		else:
-			get_tree().current_scene.notifier('Already has ice!',0,global_position,'Kitchen')
+			get_tree().current_scene.notifier('Ice limit reached!',0,global_position,'Kitchen')
 		object.return_to_og_location()
 
 func failsafe():
@@ -57,10 +56,14 @@ func return_to_og_location():
 	velocity.y = 0
 
 func use(destination : Node):
+	update_area()
 	if destination.is_in_group('Extras'):
-		if destination.extra not in coffee['extras']:
+		if coffee['extras'].count(destination.extra) < 2:
 			coffee['extras'].append(destination.extra)
+			get_tree().current_scene.notifier(str(destination.price),-1,global_position,'Kitchen')
 			await get_tree().create_timer(0.5,false).timeout
+		else:
+			get_tree().current_scene.notifier(str('Enough ',destination.extra.to_lower(),'!'),0,global_position,'Kitchen')
 		return_to_og_location()
 	elif destination.name == 'Trash':
 		change_pos(Vector2.ZERO)

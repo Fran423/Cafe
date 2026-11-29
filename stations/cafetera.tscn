@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dmr305k6yoess"]
 
 [ext_resource type="Script" uid="uid://cuhu53uhiovfk" path="res://stations/cafetera.gd" id="1_7vosp"]
+[ext_resource type="AudioStream" uid="uid://ntd6ky5dhixa" path="res://sfx/coffee-machine-40834.mp3" id="2_piqs7"]
+[ext_resource type="AudioStream" uid="uid://8u712hojefmv" path="res://sfx/metal-clang-sound-81634.mp3" id="3_v0anx"]
 
 [node name="Cafetera" type="Node2D" unique_id=188922893]
 z_index = -1
@@ -38,3 +40,11 @@ offset_top = -120.0
 offset_right = 63.0
 offset_bottom = -97.0
 text = "coffee machine"
+
+[node name="AudioWorking" type="AudioStreamPlayer" parent="." unique_id=65853671]
+stream = ExtResource("2_piqs7")
+bus = &"SFX"
+
+[node name="AudioObjectPlaced" type="AudioStreamPlayer" parent="." unique_id=1482381630]
+stream = ExtResource("3_v0anx")
+bus = &"SFX"

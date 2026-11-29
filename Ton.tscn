@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://5mnjymqewy5m"]
+
+[ext_resource type="Script" uid="uid://t11nj217vtl8" path="res://ton.gd" id="1_lo2f1"]
+[ext_resource type="Texture2D" uid="uid://b5jk2nm2qv7aj" path="res://costumers/mysteryhead.png" id="2_lo67w"]
+[ext_resource type="AudioStream" uid="uid://dft6hbcwt87wa" path="res://sfx/whistle.mp3" id="2_spfaw"]
+[ext_resource type="Texture2D" uid="uid://cg8p7udjwbpws" path="res://costumers/mystery1.png" id="3_j1h17"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="4_jvkod"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tcwlx"]
+shader = ExtResource("4_jvkod")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 6.000000285
+shader_parameter/alpha_threshold = 0.0
+shader_parameter/eight_way = false
+shader_parameter/softness = 0.0
+shader_parameter/active = false
+
+[node name="Costumer" type="Node2D" unique_id=584681569]
+script = ExtResource("1_lo2f1")
+
+[node name="Whistle" type="AudioStreamPlayer" parent="." unique_id=734138580]
+stream = ExtResource("2_spfaw")
+bus = &"SFX"
+
+[node name="PatienceBar" type="ProgressBar" parent="." unique_id=1096934320]
+offset_left = -200.0
+offset_top = -192.0
+offset_right = 200.0
+offset_bottom = -152.0
+value = 100.0
+show_percentage = false
+indeterminate = true
+editor_preview_indeterminate = false
+
+[node name="Body" type="Sprite2D" parent="." unique_id=974337850]
+texture = ExtResource("3_j1h17")
+
+[node name="Button" type="TextureButton" parent="." unique_id=467966412]
+material = SubResource("ShaderMaterial_tcwlx")
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+disabled = true
+texture_normal = ExtResource("2_lo67w")
+
+[node name="Label" type="Label" parent="Button" unique_id=718390551]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 80.0
+offset_right = 376.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 32
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Button" unique_id=1969662901]
+visible = false
+layout_mode = 0
+offset_left = -232.0
+offset_top = -80.0
+offset_right = 360.0
+offset_bottom = -32.0
+theme_override_font_sizes/font_size = 32
+text = "normal coffee, cup, no extras, with ice"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

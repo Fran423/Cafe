@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://cbgk35p01dj08"]
 
 [ext_resource type="Script" uid="uid://dgtkt0xvurysp" path="res://stations/molinillo.gd" id="1_6a4ke"]
+[ext_resource type="Texture2D" uid="uid://b0xti71xcgueu" path="res://stations/coffee_dropper.png" id="2_vv56k"]
+[ext_resource type="Texture2D" uid="uid://do5726pmru2rn" path="res://stations/coffee_dropper_fill.png" id="3_0rr25"]
+[ext_resource type="AudioStream" uid="uid://bjcq66s7mp2kf" path="res://sfx/pepper-46677.mp3" id="4_tvgpk"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ghu3n"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("4_tvgpk")
 
 [node name="MolinilloCafe" type="Node2D" unique_id=188922893]
 z_index = -1
@@ -13,9 +21,31 @@ offset_right = 72.0
 offset_bottom = 48.0
 color = Color(0.46673077, 0.2050775, 0.01586818, 1)
 
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1719781807]
+visible = false
+offset_left = -72.0
+offset_top = -328.0
+offset_right = 72.0
+offset_bottom = 48.0
+value = 50.0
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 16
+stretch_margin_top = 16
+stretch_margin_right = 16
+stretch_margin_bottom = 16
+texture_under = ExtResource("2_vv56k")
+texture_progress = ExtResource("3_0rr25")
+tint_under = Color(0.46666667, 0.20392157, 0.015686275, 1)
+tint_progress = Color(0.46666667, 0.20392157, 0.015686275, 1)
+
 [node name="Label" type="Label" parent="." unique_id=426310818]
 offset_left = -24.0
 offset_top = -32.0
 offset_right = 30.0
 offset_bottom = -9.0
 text = "coffee"
+
+[node name="AudioGrindGrains" type="AudioStreamPlayer" parent="." unique_id=898041278]
+stream = SubResource("AudioStreamRandomizer_ghu3n")
+bus = &"SFX"

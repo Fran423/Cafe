@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://05fkh2kb2dx2"
+path="res://.godot/imported/議論 -HOPE VS DESPAIR-.mp3-2bb0174252d59ada677b790958e8b695.mp3str"
+
+[deps]
+
+source_file="res://議論 -HOPE VS DESPAIR-.mp3"
+dest_files=["res://.godot/imported/議論 -HOPE VS DESPAIR-.mp3-2bb0174252d59ada677b790958e8b695.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

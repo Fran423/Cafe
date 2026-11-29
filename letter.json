@@ -1,0 +1,29 @@
+
+{
+  "bases": {
+	"Espresso": ["normal"],
+	"Doppio": ["normal", "normal"],
+	"Space Black": ["cosmic"],
+	"Starry Night": ["cosmic", "cosmic"],
+	"Taijitu": ["cosmic", "normal"]
+  },
+  "extras": {
+	"Iced": ["Ice"],
+	"Frozen": ["Ice", "Ice"],
+	"Vanilla": ["Vanilla"],
+	"French": ["Vanilla", "Vanilla"],
+	"Spicy": ["Pepper"],
+	"Ginger": ["Ginger"],
+	"Drunk": ["Alcohol"],
+	"Strong": ["Alcohol", "Alcohol"]
+  },
+  "specials": {
+	"Kopi Jahe": ["normal", "Pepper", "Ginger"],
+	"Cold Brew": ["normal", "Ice", "Ginger"],
+	"Cappuccino": ["normal", "Milk"],
+	"Latte": ["normal", "Milk", "Milk"],
+	"Cortado": ["normal", "normal", "Milk"],
+	"Irish": ["normal", "Alcohol", "Vanilla", "Milk"],
+	"Breakfast": ["Milk", "Milk", "Milk"]
+  }
+}

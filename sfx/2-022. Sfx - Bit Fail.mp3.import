@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ce7wuuchgi73q"
+path="res://.godot/imported/2-022. Sfx - Bit Fail.mp3-3e022d8902cc82bec905deceb2179733.mp3str"
+
+[deps]
+
+source_file="res://sfx/2-022. Sfx - Bit Fail.mp3"
+dest_files=["res://.godot/imported/2-022. Sfx - Bit Fail.mp3-3e022d8902cc82bec905deceb2179733.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
