@@ -14,6 +14,8 @@ func update_clock(time : float): #in seconds
 	segundero_time_left -= get_process_delta_time()
 	minutero_time_left -= get_process_delta_time()
 	var minutes = int(time/60+initial_time[1])
+	if minutes >= 24:
+		minutes -= 24
 	$Label.text = str("%02d"%int(minutes),':',"%02d"%int(seconds))
 	if segundero_time_left <= 1:
 		segundero_time_left += 1

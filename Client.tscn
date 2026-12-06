@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dvbhlfhtm5nug"]
 
 [ext_resource type="Script" uid="uid://bilxjjyrb8r7s" path="res://client.gd" id="1_dsyj5"]
-[ext_resource type="Texture2D" uid="uid://cg8p7udjwbpws" path="res://costumers/mystery1.png" id="2_xoegg"]
+[ext_resource type="Texture2D" uid="uid://5vt1d75mesnl" path="res://costumers/Gambling man/body.png" id="3_76nni"]
 [ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="3_gx7ox"]
-[ext_resource type="Texture2D" uid="uid://b5jk2nm2qv7aj" path="res://costumers/mysteryhead.png" id="4_5crva"]
 [ext_resource type="AudioStream" uid="uid://dsle32nl8juo0" path="res://sfx/2-132. Sfx - Sparkle Impact.mp3" id="5_5crva"]
+[ext_resource type="Texture2D" uid="uid://joi2nfjhikos" path="res://costumers/Gambling man/neutral.png" id="5_a68y3"]
 [ext_resource type="AudioStream" uid="uid://ce7wuuchgi73q" path="res://sfx/2-022. Sfx - Bit Fail.mp3" id="6_76nni"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_76nni"]
 shader = ExtResource("3_gx7ox")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/outline_width = 6.000000285
-shader_parameter/alpha_threshold = 0.0
+shader_parameter/alpha_threshold = 0.1
 shader_parameter/eight_way = false
 shader_parameter/softness = 0.0
 shader_parameter/active = false
@@ -27,7 +27,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
-"points": PackedFloat32Array(-300, 0, 0, 0.1, 0, -340, -0.1, 0, 0.1, 0, -310, -0.1, 0, 0.1, 0, -330, -0.1, 0, 0.1, 0, -320, -0.1, 0, 0.1, 0),
+"points": PackedFloat32Array(-640, 0, 0, 0.1, 0, -840, -0.1, 0, 0.1, 0, -645, -0.1, 0, 0.1, 0, -820, -0.1, 0, 0.1, 0, -720, -0.1, 0, 0.1, 0),
 "times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
 }
 
@@ -42,7 +42,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 2, 2, 0, 0, 0, 2),
-"points": PackedFloat32Array(0, -0.25, 0, 0, 0, -50, -0.2, 0, 0.2, 0, 0, 0, 0, 0, 0, -25, -0.1, 0, 0.1, 0, 0, 0, 0, 0, 0, -10, -0.05, 0, 0.05, 0, 0, -0.012499988, -1.6666667, 0, 0),
+"points": PackedFloat32Array(-80, -0.25, 0, 0, 0, -130, -0.2, 0, 0.2, 0, -80, 0, 0, 0, 0, -105, -0.1, 0, 0.1, 0, -80, 0, 0, 0, 0, -90, -0.05, 0, 0.05, 0, -80, -0.012499988, -1.6666667, 0, 0),
 "times": PackedFloat32Array(0, 0.3, 0.6, 0.75, 0.9, 0.975, 1.05)
 }
 tracks/1/type = "bezier"
@@ -53,7 +53,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0, 0, 0, 0, 0, 0, 2),
-"points": PackedFloat32Array(-320, -0.25, 0, 0, 0, -370, -0.2, 0, 0.2, 0, -320, 0, 0, 0, 0, -345, -0.1, 0, 0.1, 0, -320, 0, 0, 0, 0, -330, -0.05, 0, 0.05, 0, -320, -0.012499988, -1.6666667, 0, 0),
+"points": PackedFloat32Array(-720, -0.25, 0, 0, 0, -770, -0.2, 0, 0.2, 0, -720, 0, 0, 0, 0, -745, -0.1, 0, 0.1, 0, -720, 0, 0, 0, 0, -730, -0.05, 0, 0.05, 0, -720, -0.012499988, -1.6666667, 0, 0),
 "times": PackedFloat32Array(0, 0.3, 0.6, 0.75, 0.9, 0.975, 1.05)
 }
 tracks/2/type = "value"
@@ -117,11 +117,27 @@ tracks/3/keys = {
 "values": [Color(1, 1, 1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_76nni"]
+resource_name = "Start shaking"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Button:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-700, -0.2, 0, 0, 0, -720, -0.25, 0, 0.1, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5crva"]
 _data = {
 &"Bob head": SubResource("Animation_5crva"),
 &"Jump": SubResource("Animation_xoegg"),
-&"RESET": SubResource("Animation_gx7ox")
+&"RESET": SubResource("Animation_gx7ox"),
+&"Start shaking": SubResource("Animation_76nni")
 }
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a68y3"]
@@ -138,40 +154,31 @@ streams_count = 1
 stream_0/stream = ExtResource("6_76nni")
 
 [node name="Costumer" type="Node2D" unique_id=584681569]
+z_index = -1
 script = ExtResource("1_dsyj5")
 
 [node name="PatienceBar" type="ProgressBar" parent="." unique_id=1121521240]
 offset_left = -200.0
-offset_top = -192.0
+offset_top = -288.0
 offset_right = 200.0
-offset_bottom = -152.0
+offset_bottom = -248.0
 value = 100.0
 show_percentage = false
 indeterminate = true
 editor_preview_indeterminate = false
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1190994055]
-texture = ExtResource("2_xoegg")
+scale = Vector2(2, 2)
+texture = ExtResource("3_76nni")
 
 [node name="Button" type="TextureButton" parent="." unique_id=1321705463]
 material = SubResource("ShaderMaterial_76nni")
-offset_left = -320.0
+offset_left = -640.0
 offset_top = -320.0
-offset_right = 320.0
 offset_bottom = 320.0
+scale = Vector2(2, 2)
 disabled = true
-texture_normal = ExtResource("4_5crva")
-
-[node name="Label2" type="Label" parent="Button" unique_id=594418541]
-visible = false
-layout_mode = 0
-offset_left = -232.0
-offset_top = -80.0
-offset_right = 360.0
-offset_bottom = -32.0
-theme_override_font_sizes/font_size = 32
-text = "normal coffee, cup, no extras, with ice"
-horizontal_alignment = 1
+texture_normal = ExtResource("5_a68y3")
 
 [node name="Animations" type="AnimationPlayer" parent="." unique_id=1772077273]
 libraries/ = SubResource("AnimationLibrary_5crva")

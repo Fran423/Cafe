@@ -8,7 +8,15 @@ var perfect_order : Array[Dictionary] = [{
 }]
 var patience_running : bool = false
 var max_patience : float = 40
+var patience_threshold : float = 35
 var patience_left : float = 40
+
+var shaking : bool = false
+var shaking_intensity : float = 1.5
+var shaking_time_left : float = 0
+var shaking_time_interval : float = 0.05
+
+var center_pos_x = 512
 var food_ordered : Array = [
 	'Croissant',
 	'Tomato toast']
@@ -115,18 +123,25 @@ signal dialogue_composed
 @onready var letter = load_json("res://letter.json")
 @onready var guion = load_json("res://default_script.json")
 @onready var sprite_paths : Dictionary = load_json("res://costumers/character_handler.json")
-var key : String = 'Ton'
+var character : String
 
 var breath_speed : float = 1
-var breath_amount : float = 20
+var breath_amount : float = 10
 var breath_time : float = 0
+var nervous : bool = false
 
+func select_character():
+	var available_characters : Array
+	for i : String in sprite_paths.keys():
+		if i.find("NPC") > -1:
+			available_characters.append(i)
+	var character_selected = available_characters.pick_random()
+	character = character_selected
+	$Body.texture = load(sprite_paths[character]['body'])
+	$Button.texture_normal = load(sprite_paths[character]['neutral'])
 func change_sprite(expression):
-	var body = load(sprite_paths[key][expression]['body'])
-	var face = load(sprite_paths[key][expression]['head'])
-	$Body.texture = body
+	var face = load(sprite_paths[character][expression])
 	$Button.texture_normal = face
-	body = body.get_image()
 	face = face.get_image()
 	var bitmap = BitMap.new()
 	bitmap.create_from_image_alpha(face,0.1)
@@ -216,6 +231,9 @@ func box_clicked():
 		patience_left += 3
 	elif credentials_rejected and !dialogues_said.has('credentials rejected'):
 		next_dialogue('credentials rejected')
+		if !shaking:
+			start_shaking()
+		
 	elif !dialogues_said.has('clarification'):
 		next_dialogue('clarification')
 
@@ -225,11 +243,12 @@ func next_dialogue(dialogue_alias : String):
 	if !$Animations.is_playing():
 		$Animations.play("Bob head")
 		await $Animations.animation_finished
-		breath_time = 0
 	
 func _ready() -> void:
-	position.x = -500
-	create_tween().tween_property(self,'position:x',512,2).set_trans(Tween.TRANS_BACK)
+	select_character()
+	patience_threshold = max_patience*0.3
+	position.x = -600
+	create_tween().tween_property(self,'position:x',center_pos_x,2).set_trans(Tween.TRANS_BACK)
 	
 	patience_running = true
 	await get_tree().create_timer(2,false).timeout
@@ -243,12 +262,29 @@ func _process(delta: float) -> void:
 		patience_left -= delta
 		if patience_left <= -0.1:
 			deliver([],[])
-			
+		elif patience_left <= patience_threshold and !shaking:
+			start_shaking()
+	if shaking:
+		shaking_time_left -= delta
+		if shaking_time_left <= 0:
+			position.x = center_pos_x+shaking_intensity
+			shaking_intensity *= -1
+			shaking_time_left = shaking_time_interval
 	$PatienceBar.value = patience_left
 	if patience_running:
 		breath_time += delta*breath_speed
-	$Button.position.y = sin(breath_time)*breath_amount - 320
-	$Body.position.y = lerp($Body.position.y,$Button.position.y+320,delta)
+		$Body.position.y = sin(breath_time)*breath_amount-80
+		$Button.position.y = lerp($Button.position.y,$Body.position.y-640,delta*2)
+
+func start_shaking():
+	shaking = true
+	patience_running = false
+	change_sprite('impatient')
+	$Animations.play('Start shaking')
+	await $Animations.animation_finished
+	patience_running = true
+	breath_amount *= 0.5
+	breath_speed *= 5
 
 func next_bubble(dialogue : Dictionary):
 	if dialogue.has('action'):
@@ -258,14 +294,14 @@ func leave_rejected():
 	$Button.disabled = true
 	get_tree().current_scene.costumer_left(self,false)
 	await get_tree().create_timer(1.2,false).timeout
-	create_tween().tween_property(self,'position:x',-500,2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	create_tween().tween_property(self,'position:x',-600,1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await get_tree().create_timer(2,false).timeout
 	queue_free()
 func leave_served():
 	$Button.disabled = true
 	get_tree().current_scene.costumer_left(self,true)
 	await get_tree().create_timer(1.2,false).timeout
-	create_tween().tween_property(self,'position:x',1652,2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	create_tween().tween_property(self,'position:x',1752,1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await get_tree().create_timer(2,false).timeout
 	queue_free()
 
@@ -284,22 +320,25 @@ func read_credentials(result):
 	get_tree().current_scene.costumer_checked = true
 
 func deliver(orders : Array[Dictionary],food : Array):
+	shaking = false
 	patience_running = 0
 	$Animations.play("Jump")
-	breath_time = 0
 	if card:
 		card.queue_free()
 	$Button.material.set_shader_parameter('active',false)
 	if orders.is_empty() and food.is_empty():
 		next_dialogue('leave rejected')
+		change_sprite('angry')
 		$AudioReject.play()
 	else:
 		var mark : bool = grade(orders,food)
 		if mark:
 			next_dialogue('leave good')
+			change_sprite('happy')
 			$AudioCorrect.play()
 		else:
 			next_dialogue('leave bad')
+			change_sprite('angry')
 			$AudioMistake.play()
 			
 

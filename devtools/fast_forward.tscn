@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7fkt58i7gjl6"]
+
+[ext_resource type="Script" uid="uid://bxvobnuqjjnwe" path="res://devtools/fast_forward.gd" id="1_ilonv"]
+
+[node name="FastForward" type="Control" unique_id=979333629]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ilonv")
+
+[node name="Button" type="Button" parent="." unique_id=509267242]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "30x speed"
+alignment = 2
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

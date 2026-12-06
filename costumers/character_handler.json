@@ -12,5 +12,14 @@
 		"happy": {
 			"body": "uid://cg8p7udjwbpws",
 			"head": "uid://b5jk2nm2qv7aj"}
-		}
+		},
+	
+	"NPC GamblingMan": {
+		"body": "uid://5vt1d75mesnl",
+		
+		"neutral": "uid://joi2nfjhikos",
+		"impatient": "uid://cnpcfm2834spn",
+		"angry": "uid://ba6qvw16lxg7l",
+		"happy": "uid://joi2nfjhikos"
+	}
 }

@@ -2,11 +2,148 @@
 
 [ext_resource type="Script" uid="uid://cuhu53uhiovfk" path="res://stations/cafetera.gd" id="1_7vosp"]
 [ext_resource type="AudioStream" uid="uid://ntd6ky5dhixa" path="res://sfx/coffee-machine-40834.mp3" id="2_piqs7"]
+[ext_resource type="Texture2D" uid="uid://o88daljmx6h" path="res://stations/smoke.png" id="2_t1hfn"]
 [ext_resource type="AudioStream" uid="uid://8u712hojefmv" path="res://sfx/metal-clang-sound-81634.mp3" id="3_v0anx"]
+[ext_resource type="Texture2D" uid="uid://d105eseuwjmb3" path="res://stations/progress_circle1.png" id="4_brvxo"]
+[ext_resource type="Texture2D" uid="uid://bqfmpv4timdpn" path="res://stations/progress_circle2.png" id="5_t1hfn"]
+
+[sub_resource type="Shader" id="Shader_t1hfn"]
+code = "// 2D Sprite Outline for Godot 4
+// (c) 2026 assetsmithpixels — MIT License
+shader_type canvas_item;
+render_mode unshaded, blend_mix;
+
+group_uniforms Outline;
+uniform vec4 outline_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float alpha : hint_range(0.0, 1.0, 0.1) = 1.0;
+uniform float outline_width : hint_range(0.0, 16.0) = 2.0;
+uniform float alpha_threshold : hint_range(0.0, 1.0) = 0.1;
+uniform bool eight_way = true;
+uniform float softness : hint_range(0.0, 4.0) = 0.5;
+uniform bool active = false;
+
+void fragment() {
+	vec4 sprite = texture(TEXTURE, UV) ;
+	if (outline_width <= 0.001 || !active) {
+		COLOR = sprite;
+	} else {
+		vec2 px = TEXTURE_PIXEL_SIZE * outline_width;
+		float around = 0.0;
+		around = max(around, texture(TEXTURE, UV + vec2(px.x, 0.0)).a);
+		around = max(around, texture(TEXTURE, UV + vec2(-px.x, 0.0)).a);
+		around = max(around, texture(TEXTURE, UV + vec2(0.0, px.y)).a);
+		around = max(around, texture(TEXTURE, UV + vec2(0.0, -px.y)).a);
+		if (eight_way) {
+			around = max(around, texture(TEXTURE, UV + vec2(px.x, px.y)).a);
+			around = max(around, texture(TEXTURE, UV + vec2(-px.x, px.y)).a);
+			around = max(around, texture(TEXTURE, UV + vec2(px.x, -px.y)).a);
+			around = max(around, texture(TEXTURE, UV + vec2(-px.x, -px.y)).a);
+		}
+		float ring = smoothstep(alpha_threshold - softness * 0.05, alpha_threshold + softness * 0.05, around);
+		float inside = smoothstep(alpha_threshold - softness * 0.05, alpha_threshold + softness * 0.05, sprite.a);
+		float outline_a = clamp(ring * (1.0 - inside), 0.0, 1.0) * outline_color.a;
+		float sprite_alpha = sprite.a * alpha;
+		vec3 rgb = mix(outline_color.rgb, sprite.rgb, inside);
+		float final_alpha = max(sprite_alpha, outline_a);
+		COLOR = vec4(rgb, final_alpha);
+		}
+	}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d21od"]
+shader = SubResource("Shader_t1hfn")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/alpha = 0.90000001341108
+shader_parameter/outline_width = 6.000000285
+shader_parameter/alpha_threshold = 0.902000042845
+shader_parameter/eight_way = false
+shader_parameter/softness = 0.5
+shader_parameter/active = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u5amc"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="Animation" id="Animation_brvxo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBubble:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t1hfn"]
+resource_name = "appear"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBubble:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d21od"]
+resource_name = "fixed"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ProgressBubble:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d21od"]
+_data = {
+&"RESET": SubResource("Animation_brvxo"),
+&"appear": SubResource("Animation_t1hfn"),
+&"fixed": SubResource("Animation_d21od")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t1hfn"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d21od"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_t1hfn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.26130652, 1), 0.0, 0.0, 0, 0, Vector2(0.75879395, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [node name="Cafetera" type="Node2D" unique_id=188922893]
 z_index = -1
 script = ExtResource("1_7vosp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=345685682]
+material = SubResource("ShaderMaterial_d21od")
+offset_left = -616.0
+offset_top = -1128.0
+offset_right = -104.0
+offset_bottom = -128.0
+texture = SubResource("ViewportTexture_u5amc")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=929716858]
 offset_left = -160.0
@@ -28,9 +165,9 @@ color = Color(0.17641911, 0.17641908, 0.17641908, 1)
 position = Vector2(0, -240)
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=815897784]
-offset_left = -160.0
+offset_left = -144.0
 offset_top = -272.0
-offset_right = 160.0
+offset_right = 144.0
 offset_bottom = 56.0
 color = Color(0, 0, 0, 0.15686275)
 
@@ -48,3 +185,71 @@ bus = &"SFX"
 [node name="AudioObjectPlaced" type="AudioStreamPlayer" parent="." unique_id=1482381630]
 stream = ExtResource("3_v0anx")
 bus = &"SFX"
+
+[node name="ProgressBubble" type="TextureProgressBar" parent="." unique_id=216977759]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+max_value = 50.0
+step = 0.1
+fill_mode = 5
+texture_under = ExtResource("4_brvxo")
+texture_progress = ExtResource("5_t1hfn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=828577303]
+libraries/ = SubResource("AnimationLibrary_d21od")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1958582093]
+transparent_bg = true
+size = Vector2i(512, 1000)
+
+[node name="SmokeWarn" type="CPUParticles2D" parent="SubViewport" unique_id=1535606662]
+material = SubResource("CanvasItemMaterial_t1hfn")
+position = Vector2(504, 784)
+emitting = false
+amount = 3
+texture = ExtResource("2_t1hfn")
+lifetime = 3.0
+randomness = 0.5
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, -200)
+initial_velocity_min = 100.0
+initial_velocity_max = 243.18
+linear_accel_min = -75.48
+linear_accel_max = -75.48
+anim_offset_max = 1.0
+
+[node name="SmokeBad" type="CPUParticles2D" parent="SubViewport" unique_id=2139560145]
+material = SubResource("CanvasItemMaterial_d21od")
+position = Vector2(504, 784)
+emitting = false
+amount = 40
+texture = ExtResource("2_t1hfn")
+lifetime = 3.0
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, -200)
+initial_velocity_min = 100.0
+initial_velocity_max = 243.18
+linear_accel_min = -75.48
+linear_accel_max = -75.48
+scale_amount_curve = SubResource("Curve_t1hfn")
+anim_offset_max = 1.0
+
+[node name="Hitbox" type="ColorRect" parent="." unique_id=571616383]
+offset_left = -176.0
+offset_top = -472.0
+offset_right = 176.0
+offset_bottom = 104.0
+color = Color(1, 1, 1, 0)

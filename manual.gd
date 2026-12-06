@@ -13,10 +13,12 @@ func disappear():
 
 var controls : Array = [
 	'Click anywhere outside of the manual or the order screen to [color=RED]exit[/color] them.',
-	'[color=LIME_GREEN][NEW][/color] To make meals, click on the [color=RED]order screen at the counter[/color] and [color=RED]select[/color] the meals you want Bob to make. After [color=RED]a few seconds[/color], the meals will appear on the counter.',
-	'[color=LIME_GREEN][NEW][/color] If the costumer doesn\'t outright give you their credentials, [color=RED]ask them to before delivering their order.',
-	'[color=LIME_GREEN][NEW][/color] To scan a costumer\'s credentials, [color=RED]drag[/color] them to the reader on the kitchen. A [color=RED]green[/color] flash means the credentials are [color=RED]correct[/color]. A [color=RED]red[/color] flash indicates they are [color=RED]outdated[/color].',
-	'[color=LIME_GREEN][NEW][/color] If the costumer\'s credentials are [color=RED]outdated[/color], [color=RED]neglect[/color] them their order by clicking on them [color=RED]with an empty counter[/color]. Otherwise, proceed with their order as usual.',
+	'[color=GREEN][NEW][/color] [color=RED]Hold right click[/color] on either coffee grinder or any dropper to [color=RED]refill[/color] them. [color=RED]An empty grinder will not produce any coffee.',
+	'[color=GREEN][NEW][/color] [color=RED]Hold right click[/color] on the coffee machine to [color=RED]fix[/color] it. A coffee machine can only fill so many cups before breaking down and needing fix. [color=RED][i]Note that you can still fix the coffee machine without it being broken as preventive measure.',
+	'To make meals, click on the [color=RED]order screen at the counter[/color] and [color=RED]select[/color] the meals you want Bob to make. After [color=RED]a few seconds[/color], the meals will appear on the counter.',
+	'If the costumer doesn\'t outright give you their credentials, [color=RED]ask them to before delivering their order.',
+	'To scan a costumer\'s credentials, [color=RED]drag[/color] them to the reader on the kitchen. A [color=RED]green[/color] flash means the credentials are [color=RED]correct[/color]. A [color=RED]red[/color] flash indicates they are [color=RED]outdated[/color].',
+	'If the costumer\'s credentials are [color=RED]outdated[/color], [color=RED]neglect[/color] them their order by clicking on them [color=RED]with an empty counter[/color]. Otherwise, proceed with their order as usual.',
 	'Drag the filter to either the normal coffee or the cosmic coffee dispensers to fill it [color=RED]with that type of coffee[/color].',
 	'Drag the tamper to the filter to [color=RED]press[/color] it.',
 	'To fill a cup, drag it to the coffee machine, along with a [color=RED]filled and pressed[/color] filter.',
@@ -25,7 +27,7 @@ var controls : Array = [
 	'Drag the cup to either the vanilla, ginger, pepper or alcohol droppers to [color=RED]add[/color] them.',
 	'Filling a tamper with coffee or a cup with milk or extras will [color=RED]cost[/color] you a small sum of money. [i][color=DIM_GRAY]Money will be an important feature in the future, so make sure to not overspend it!',
 	'To deliver a cup, drag it to the [color=RED]counter[/color] and press the costumer\'s head. This will finish the delivery, so [color=RED]make sure you have everything you want to deliver over the counter![/color]',
-	'You can ask a costumer for more information of their order by clicking the [color=RED]space where the dialogue displays[/color]. [i][color=DIM_GRAY]Later on you will be able to use this to interrogate them.'
+	'You can ask a costumer for more information of their order by clicking the [color=RED]space where the dialogue displays[/color].'
 	]
 
 var letter : Dictionary[String,Array] = {

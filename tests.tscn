@@ -9,15 +9,17 @@
 [ext_resource type="PackedScene" uid="uid://bheqai0xd66gq" path="res://draggables/hielo.tscn" id="6_2v7ho"]
 [ext_resource type="PackedScene" uid="uid://bv53gya5h3gho" path="res://draggables/milk.tscn" id="6_nc8pb"]
 [ext_resource type="PackedScene" uid="uid://b7y28tqoxgsnl" path="res://stations/envase_spawner.tscn" id="6_rd15y"]
+[ext_resource type="PackedScene" uid="uid://dvbhlfhtm5nug" path="res://Client.tscn" id="7_lx47b"]
 [ext_resource type="PackedScene" uid="uid://dquqbsdbllqsq" path="res://stations/extra_dropper.tscn" id="9_bg1y3"]
 [ext_resource type="PackedScene" uid="uid://t7dy7caaiqh8" path="res://stations/trash.tscn" id="10_rf8h8"]
 [ext_resource type="PackedScene" uid="uid://bnohr47m3bs8g" path="res://clock.tscn" id="11_nc8pb"]
 [ext_resource type="PackedScene" uid="uid://bwairj4smdd02" path="res://stations/reader.tscn" id="13_spsx7"]
 [ext_resource type="PackedScene" uid="uid://dgluyh11e8bf2" path="res://dialogue_manager.tscn" id="14_c6tu0"]
 [ext_resource type="PackedScene" uid="uid://c3ubhrw5gq7lx" path="res://manual.tscn" id="14_n1s4m"]
-[ext_resource type="PackedScene" uid="uid://dvbhlfhtm5nug" path="res://Client.tscn" id="15_spsx7"]
+[ext_resource type="PackedScene" uid="uid://b7fkt58i7gjl6" path="res://devtools/fast_forward.tscn" id="16_c76g0"]
 [ext_resource type="PackedScene" uid="uid://bfu0pr0jo3vf2" path="res://order_panel.tscn" id="16_nvif3"]
 [ext_resource type="AudioStream" uid="uid://wqb0nq856voy" path="res://music/Y2Mate.st - SUPER DANGANRONPA 2 OST 1-07 Re_ Beautiful Morning.mp3" id="18_spsx7"]
+[ext_resource type="PackedScene" uid="uid://wn0xs5ja0sxo" path="res://devtools/time_stopper.tscn" id="20_l8uiq"]
 
 [sub_resource type="GDScript" id="GDScript_4j8f0"]
 script/source = "extends Node2D
@@ -35,37 +37,16 @@ var current_costumer : Node
 var time_passing_stoppers : int
 var deliveries_on_counter : Array[Node]
 @onready var costumer_scene : PackedScene = load('uid://dvbhlfhtm5nug')
-var costumer_checked : bool = false
-var costumer_tax : float = 50
-var tax_multiplier : float = 2
-
-func change_music(order,track_uid):
-	if order == 'stop':
-		$Music.stop()
-	elif order == 'change track':
-		$Music.stream = load(track_uid)
-		$Music.play()
 
 func _process(delta: float) -> void:
 	if time_passing_stoppers <= 0:
 		actual_time += delta
 		$Kitchen/Clock.update_clock(actual_time)
 
-func costumer_left(costumer,approved):
+func costumer_left(costumer,happy):
 	var time_for_next_costumer = randf_range(3,7)
 	$CostumerTimer.wait_time = time_for_next_costumer
 	$CostumerTimer.start()
-	if approved:
-		if !costumer_checked:
-			notifier(str(costumer_tax),-1,Vector2(864,608),'none',3)
-			notifier(str('costumer\\'s credentials unchecked.'),0,Vector2(864,576),'none',3)
-			costumer_tax *= tax_multiplier
-		elif !costumer.legit:
-			notifier(str(costumer_tax),-1,Vector2(864,608),'none',3)
-			notifier(str('served with outdated credentials.'),0,Vector2(864,576),'none',3)
-			costumer_tax *= tax_multiplier
-	costumer_checked = false
-	
 
 func spawn_costumer():
 	var costumer_instance = costumer_scene.instantiate()
@@ -76,7 +57,6 @@ func new_costumer_on_counter(costumer):
 	current_costumer = costumer
 	current_costumer.entered_counter($Counter/DialogueManager,$Kitchen/Reader)
 func _ready() -> void:
-	
 	$OrderPanel.connect('orders_finished',spawn_orders)
 	Main.connect('object_placed',object_placed)
 func object_placed(pos,object : Node):
@@ -139,7 +119,7 @@ func location_reached(object,destination):
 	if object.has_method('use'):
 		object.use(destination)
 
-func notifier(text : String,transaction : int,pos : Vector2,viewport : String,lifetime : float = 1):
+func notifier(text : String,transaction : int,pos : Vector2,viewport : String):
 	var notif = notification_scene.instantiate()
 	if viewport == 'Kitchen':
 		notif.global_position = pos*(
@@ -149,8 +129,7 @@ func notifier(text : String,transaction : int,pos : Vector2,viewport : String,li
 		notif.global_position = pos*(
 			counter_texture.get_rect().size/Vector2(counter_viewport.size)
 			)+counter_texture.position
-	else:
-		notif.global_position = pos
+	
 	if transaction > 0:
 		notif.text = str('+$','%.2f'%float(text))
 		Main.current_money += float(text)
@@ -163,7 +142,6 @@ func notifier(text : String,transaction : int,pos : Vector2,viewport : String,li
 		update_money()
 	else:
 		notif.text = text
-	notif.lifetime = lifetime
 	add_child(notif)
 
 func update_money():
@@ -183,7 +161,6 @@ func deliver_pressed(costumer) -> void:
 	for delivery in deliveries_on_counter:
 		if delivery.is_in_group('Envases'):
 			delivery_dictionaries.append(delivery.coffee)
-			delivery.change_pos(Vector2.ZERO)
 			delivery.queue_free()
 		elif delivery.is_in_group('Buyables'):
 			food.append(delivery.type)
@@ -220,18 +197,21 @@ viewport_path = NodePath("Counter")
 size = Vector2(1149, 10)
 
 [node name="Main" type="Node2D" unique_id=683136695]
+process_mode = 1
 script = SubResource("GDScript_4j8f0")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=144652562]
 offset_right = 1152.0
 offset_bottom = 32.0
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=1302924509]
 offset_top = 608.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="KitchenTexture" type="TextureRect" parent="." unique_id=984185826]
 anchors_preset = 8
@@ -246,6 +226,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_v763p")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="CounterTexture" type="TextureRect" parent="." unique_id=764550995]
 anchors_preset = 8
@@ -261,6 +242,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_sqyti")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Kitchen" type="SubViewport" parent="." unique_id=902190118]
 canvas_item_default_texture_filter = 0
@@ -300,10 +282,15 @@ viewport = NodePath("../../KitchenTexture")
 position = Vector2(200, 1070)
 viewport = NodePath("../../KitchenTexture")
 
+[node name="EnvaseSpawnerTazas" parent="Kitchen" unique_id=1163092649 instance=ExtResource("6_rd15y")]
+position = Vector2(300, 800)
+envase_scene = ExtResource("4_sqyti")
+type = "Cup"
+
 [node name="EnvaseSpawnerVasos" parent="Kitchen" unique_id=494094569 instance=ExtResource("6_rd15y")]
 position = Vector2(150, 800)
 envase_scene = ExtResource("4_sqyti")
-type = "Cup"
+type = "Takeout"
 
 [node name="Vainilla" parent="Kitchen" unique_id=1510306549 groups=["Extras"] instance=ExtResource("9_bg1y3")]
 position = Vector2(850, 550)
@@ -327,7 +314,6 @@ z_index = -1
 position = Vector2(570, 1000)
 
 [node name="Clock" parent="Kitchen" unique_id=929385323 instance=ExtResource("11_nc8pb")]
-z_index = -1
 position = Vector2(200, 200)
 
 [node name="Reader" parent="Kitchen" unique_id=506490777 instance=ExtResource("13_spsx7")]
@@ -337,6 +323,12 @@ position = Vector2(900, 900)
 canvas_item_default_texture_filter = 0
 size = Vector2i(1152, 1152)
 
+[node name="ColorRect4" type="ColorRect" parent="Counter" unique_id=1375189911]
+offset_top = 870.0
+offset_right = 1152.0
+offset_bottom = 1446.0
+color = Color(0, 0, 0, 1)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="Counter" unique_id=860807258]
 position = Vector2(0, 350)
 
@@ -345,6 +337,9 @@ position = Vector2(577.5, 516)
 shape = SubResource("RectangleShape2D_j1ij6")
 one_way_collision = true
 one_way_collision_margin = 5.0
+
+[node name="Costumer" parent="Counter" unique_id=584681569 instance=ExtResource("7_lx47b")]
+position = Vector2(576, 600)
 
 [node name="DialogueManager" parent="Counter" unique_id=366278506 instance=ExtResource("14_c6tu0")]
 offset_left = 50.0
@@ -367,13 +362,11 @@ offset_bottom = 849.9997
 text = "orders
 "
 
-[node name="Costumer" parent="Counter" unique_id=584681569 instance=ExtResource("15_spsx7")]
-position = Vector2(512, 640)
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1319782278]
 offset_left = 568.0
 offset_right = 584.0
 offset_bottom = 648.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Money" type="Label" parent="." unique_id=218319001]
 anchors_preset = 1
@@ -386,6 +379,7 @@ offset_bottom = 31.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 32
 text = "$1300.00"
+metadata/_edit_use_anchors_ = true
 
 [node name="Manual" parent="." unique_id=1172565628 instance=ExtResource("14_n1s4m")]
 visible = false
@@ -397,7 +391,29 @@ visible = false
 stream = ExtResource("18_spsx7")
 volume_db = -15.0
 autoplay = true
-bus = &"Music"
+
+[node name="FastForward" parent="." unique_id=979333629 instance=ExtResource("16_c76g0")]
+offset_left = 1075.0
+offset_top = 54.0
+offset_right = 1075.0
+offset_bottom = 54.0
+scale_modifier = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="FastForward3" parent="." unique_id=2092167899 instance=ExtResource("20_l8uiq")]
+offset_left = 1057.0
+offset_top = 129.0
+offset_right = 1057.0
+offset_bottom = 129.0
+metadata/_edit_use_anchors_ = true
+
+[node name="FastForward2" parent="." unique_id=393791346 instance=ExtResource("16_c76g0")]
+offset_left = 1066.0
+offset_top = 88.0
+offset_right = 1066.0
+offset_bottom = 88.0
+scale_modifier = 30.0
+metadata/_edit_use_anchors_ = true
 
 [node name="CostumerTimer" type="Timer" parent="." unique_id=609265534]
 one_shot = true

@@ -1,6 +1,47 @@
 [gd_scene format=3 uid="uid://dquqbsdbllqsq"]
 
 [ext_resource type="Script" uid="uid://dp663iah0br1t" path="res://stations/extra_dropper.gd" id="1_06w6y"]
+[ext_resource type="Texture2D" uid="uid://b0xti71xcgueu" path="res://stations/coffee_dropper.png" id="2_4fowv"]
+[ext_resource type="Texture2D" uid="uid://do5726pmru2rn" path="res://stations/coffee_dropper_fill.png" id="3_cp1sy"]
+[ext_resource type="Texture2D" uid="uid://b3irun6pd4a37" path="res://stations/marker.png" id="4_df5vs"]
+[ext_resource type="Texture2D" uid="uid://vsdoioqddels" path="res://stations/warn.png" id="5_ckpcv"]
+
+[sub_resource type="Animation" id="Animation_j80gk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AmountMarker/Warn:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4pm45"]
+resource_name = "Warn"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AmountMarker/Warn:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5wdr3"]
+_data = {
+&"RESET": SubResource("Animation_j80gk"),
+&"Warn": SubResource("Animation_4pm45")
+}
 
 [node name="ExtraDropper" type="Node2D" unique_id=1510306549]
 script = ExtResource("1_06w6y")
@@ -21,3 +62,39 @@ horizontal_alignment = 1
 
 [node name="NotifierMark" type="Marker2D" parent="." unique_id=577359647]
 position = Vector2(0, -80)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1379320413]
+offset_left = -56.0
+offset_top = -176.0
+offset_right = 56.0
+step = 0.5
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 16
+stretch_margin_top = 16
+stretch_margin_right = 16
+stretch_margin_bottom = 16
+texture_under = ExtResource("2_4fowv")
+texture_progress = ExtResource("3_cp1sy")
+tint_under = Color(1, 1, 1, 0.5176471)
+tint_progress = Color(0.49, 0.49, 0.49, 0.30588236)
+
+[node name="AmountMarker" type="TextureRect" parent="." unique_id=213035212]
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 8.0
+texture = ExtResource("4_df5vs")
+stretch_mode = 1
+
+[node name="Warn" type="TextureRect" parent="AmountMarker" unique_id=1359425973]
+visible = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = -43.0
+offset_right = 74.0
+offset_bottom = -3.0
+texture = ExtResource("5_ckpcv")
+stretch_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2031672356]
+libraries/ = SubResource("AnimationLibrary_5wdr3")

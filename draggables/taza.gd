@@ -58,6 +58,9 @@ func return_to_og_location():
 func use(destination : Node):
 	update_area()
 	if destination.is_in_group('Extras'):
+		if destination.current_extra_amount < destination.extra_price_amount:
+			return_to_og_location()
+			return
 		if coffee['extras'].count(destination.extra) < 2:
 			coffee['extras'].append(destination.extra)
 			get_tree().current_scene.notifier(str(destination.price),-1,global_position,'Kitchen')

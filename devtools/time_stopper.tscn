@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wn0xs5ja0sxo"]
+
+[ext_resource type="Script" uid="uid://c62ew4v5uxutt" path="res://devtools/time_stopper.gd" id="1_xq3m7"]
+
+[node name="TimeStop" type="Control" unique_id=979333629]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xq3m7")
+
+[node name="Button" type="Button" parent="." unique_id=509267242]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+text = "Pause time"
+alignment = 2
+
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

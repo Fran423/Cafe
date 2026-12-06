@@ -22,7 +22,7 @@ func compress():
 	compressed += 1
 
 func use(destination : Node):
-	if destination.name in ['MolinilloCosmico','MolinilloCafe']:
+	if destination.name in ['MolinilloCosmico','MolinilloCafe'] and destination.current_coffee_amount >= destination.coffee_price_amount:
 		if coffee == '':
 			$Sprite.scale = Vector2(1,1)
 			if destination.name == 'MolinilloCafe' and coffee != 'normal':

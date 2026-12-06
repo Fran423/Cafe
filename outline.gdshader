@@ -12,7 +12,7 @@ uniform float softness : hint_range(0.0, 4.0) = 0.5;
 uniform bool active = false;
 
 void fragment() {
-	vec4 sprite = texture(TEXTURE, UV) * COLOR;
+	vec4 sprite = texture(TEXTURE, UV) ;
 	if (outline_width <= 0.001 || !active) {
 		COLOR = sprite;
 	} else {
@@ -31,7 +31,7 @@ void fragment() {
 		float ring = smoothstep(alpha_threshold - softness * 0.05, alpha_threshold + softness * 0.05, around);
 		float inside = smoothstep(alpha_threshold - softness * 0.05, alpha_threshold + softness * 0.05, sprite.a);
 		float outline_a = clamp(ring * (1.0 - inside), 0.0, 1.0) * outline_color.a;
-		vec3 rgb = mix(outline_color.rgb, sprite.rgb, inside);
+		vec3 rgb = mix(outline_color.rgb, sprite.rgb, sprite.a);
 		float a = max(sprite.a, outline_a);
 		COLOR = vec4(rgb, a);
 	}
