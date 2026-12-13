@@ -4,12 +4,59 @@
 [ext_resource type="PackedScene" uid="uid://ry1v8l443o0d" path="res://draggables/dragging_component.tscn" id="2_kj6ig"]
 [ext_resource type="Script" uid="uid://dct1chnyt1ha4" path="res://draggables/object_test.gd" id="3_2ecaw"]
 [ext_resource type="Texture2D" uid="uid://c2or525b0dktm" path="res://icon.svg" id="4_q0d1k"]
+[ext_resource type="Texture2D" uid="uid://c56t2e7gtcptm" path="res://draggables/cup1.png" id="5_4xxb5"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="5_ts78t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hq01y"]
+shader = ExtResource("5_ts78t")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.000000095
+shader_parameter/alpha_threshold = 0.50000002375
+shader_parameter/eight_way = true
+shader_parameter/softness = 0.5
+shader_parameter/active = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kj6ig"]
-size = Vector2(80, 128)
+size = Vector2(80, 96)
+
+[sub_resource type="Animation" id="Animation_4xxb5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ts78t"]
+resource_name = "place"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hq01y"]
+_data = {
+&"RESET": SubResource("Animation_4xxb5"),
+&"place": SubResource("Animation_ts78t")
+}
 
 [node name="Taza" type="CharacterBody2D" unique_id=529097215 groups=["Envases"]]
-modulate = Color(0, 1, 1, 1)
 collision_layer = 0
 script = ExtResource("1_maad6")
 
@@ -30,7 +77,9 @@ uv = PackedVector2Array(122, 0, 6, 0, 0.2, 6, 0, 122.2, 2, 124.7, 2, 126.1, 5.1,
 polygons = [PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)]
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1856420263]
-texture = ExtResource("4_q0d1k")
+material = SubResource("ShaderMaterial_hq01y")
+texture = ExtResource("5_4xxb5")
+offset = Vector2(12, 4)
 
 [node name="PlaceRect" type="ColorRect" parent="." unique_id=1007639459]
 offset_left = -64.0
@@ -40,6 +89,7 @@ offset_bottom = 64.0
 color = Color(1, 1, 1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=333797283]
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_kj6ig")
 
 [node name="Label" type="Label" parent="." unique_id=818523784]
@@ -56,3 +106,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "taza"
 horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=250990624]
+libraries/ = SubResource("AnimationLibrary_hq01y")

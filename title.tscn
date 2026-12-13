@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bxc0gagxdtfig"]
+
+[ext_resource type="Script" uid="uid://cmhlkpcmhwd0p" path="res://title.gd" id="1_y7k74"]
+
+[node name="Title" type="Control" unique_id=374231188]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y7k74")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1865192736]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -116.5
+offset_right = 105.0
+offset_bottom = 116.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="New" type="Button" parent="VBoxContainer" unique_id=2059983197]
+layout_mode = 2
+size_flags_vertical = 3
+text = "New Game"
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1639269299]
+layout_mode = 2
+size_flags_vertical = 3
+disabled = true
+text = "Continue"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=609445619]
+layout_mode = 2
+size_flags_vertical = 3
+disabled = true
+text = "Options"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1321575241]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quit Game"
+
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

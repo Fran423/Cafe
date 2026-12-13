@@ -89,6 +89,8 @@ func fill_cup():
 			items['envase'].coffee['coffee'].append(items['cazo'].coffee)
 			items['cazo'].get_node('DraggingComponent').draggable = false
 			items['envase'].get_node('DraggingComponent').draggable = false
+			items['envase'].use(self)
+			items['cazo'].use(self)
 			$AudioWorking.play()
 			await get_tree().create_timer(0.5,false).timeout
 			items['cazo'].get_node('DraggingComponent').draggable = true
@@ -96,6 +98,7 @@ func fill_cup():
 			items['cazo'].return_to_og_location()
 			items['cazo'].coffee = ''
 			items['cazo'].compressed = 0
+			
 			cazo_retirado()
 		else:
 			get_tree().current_scene.notifier('Cup is full!',0,global_position,'Kitchen')

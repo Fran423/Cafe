@@ -40,6 +40,7 @@ func failsafe():
 func update_area():
 	area = Rect2($PlaceRect.get_rect().position+global_position,$PlaceRect.get_rect().size)
 func _ready() -> void:
+	$Sprite.material = $Sprite.material.duplicate()
 	$Label.text = coffee['type']
 	dragging_component.original_location = original_pos
 func return_to_og_location():
@@ -57,7 +58,9 @@ func return_to_og_location():
 
 func use(destination : Node):
 	update_area()
+	$AnimationPlayer.play("place")
 	if destination.is_in_group('Extras'):
+		
 		if destination.current_extra_amount < destination.extra_price_amount:
 			return_to_og_location()
 			return
@@ -71,3 +74,17 @@ func use(destination : Node):
 	elif destination.name == 'Trash':
 		change_pos(Vector2.ZERO)
 		queue_free()
+
+var mouse_mode : String = 'none'
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if Geometry2D.is_point_in_polygon(event.position-global_position,$DraggingComponent.drag_area) and Main.object_dragged == null:
+			if mouse_mode != 'hover':
+				mouse_mode = 'hover'
+				$Sprite.material.set('shader_parameter/outline_color',Color.WHITE)
+				$Sprite.material.set('shader_parameter/outline_width',4)
+		else:
+			if mouse_mode != 'none':
+				mouse_mode = 'none'
+				$Sprite.material.set('shader_parameter/outline_color',Color.BLACK)
+				$Sprite.material.set('shader_parameter/outline_width',2)

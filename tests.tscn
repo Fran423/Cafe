@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://bheqai0xd66gq" path="res://draggables/hielo.tscn" id="6_2v7ho"]
 [ext_resource type="PackedScene" uid="uid://bv53gya5h3gho" path="res://draggables/milk.tscn" id="6_nc8pb"]
 [ext_resource type="PackedScene" uid="uid://b7y28tqoxgsnl" path="res://stations/envase_spawner.tscn" id="6_rd15y"]
-[ext_resource type="PackedScene" uid="uid://dvbhlfhtm5nug" path="res://Client.tscn" id="7_lx47b"]
 [ext_resource type="PackedScene" uid="uid://dquqbsdbllqsq" path="res://stations/extra_dropper.tscn" id="9_bg1y3"]
 [ext_resource type="PackedScene" uid="uid://t7dy7caaiqh8" path="res://stations/trash.tscn" id="10_rf8h8"]
 [ext_resource type="PackedScene" uid="uid://bnohr47m3bs8g" path="res://clock.tscn" id="11_nc8pb"]
@@ -31,22 +30,56 @@ script/source = "extends Node2D
 @onready var counter_texture : TextureRect = $CounterTexture
 @onready var notification_scene : PackedScene = load('uid://d2so5cfrqepcj')
 @onready var order_scene : PackedScene = load('uid://udlj6jf2fjyk')
-var closing_time : float = 480
-var actual_time : float = 0
+var result_screen_uid : String = 'uid://b2ojasn4do6ol'
+
+var closing_time : float = 300 #in seconds
+var current_time : float = 0 #in seconds
+var end_of_day_events : Array = []
+var closed : bool = false
+
 var current_costumer : Node
 var time_passing_stoppers : int
 var deliveries_on_counter : Array[Node]
 @onready var costumer_scene : PackedScene = load('uid://dvbhlfhtm5nug')
+var costumer_checked : bool = false
+
+var starting_penalty : float = 50
+var penalty_multiplier : float = 2
+@onready var current_penalty = starting_penalty
+
 
 func _process(delta: float) -> void:
-	if time_passing_stoppers <= 0:
-		actual_time += delta
-		$Kitchen/Clock.update_clock(actual_time)
+	if time_passing_stoppers <= 0 and current_time < closing_time:
+		current_time += delta
+		$Kitchen/Clock.update_clock(current_time)
+	if current_time >= closing_time and !closed:
+		close_shop()
+		
+
+func close_shop():
+	closed = true
+	$CostumerTimer.stop()
+	if current_costumer != null:
+		end_of_day_events.insert(0,current_costumer)
+	while !end_of_day_events.is_empty():
+		await get_tree().process_frame
+	end_day()
+
+func end_day():
+	print('day finished!')
+	$AnimationPlayer.play_backwards(\"fade\")
+	await $AnimationPlayer.animation_finished
+	get_tree().change_scene_to_file(result_screen_uid)
 
 func costumer_left(costumer,happy):
 	var time_for_next_costumer = randf_range(3,7)
-	$CostumerTimer.wait_time = time_for_next_costumer
-	$CostumerTimer.start()
+	costumer_checked = false
+	if current_costumer in end_of_day_events:
+		end_of_day_events.erase(current_costumer)
+	current_costumer = null
+	if current_time < closing_time:
+		$CostumerTimer.wait_time = time_for_next_costumer
+		$CostumerTimer.start()
 
 func spawn_costumer():
 	var costumer_instance = costumer_scene.instantiate()
@@ -59,6 +92,8 @@ func new_costumer_on_counter(costumer):
 func _ready() -> void:
 	$OrderPanel.connect('orders_finished',spawn_orders)
 	Main.connect('object_placed',object_placed)
+	await get_tree().create_timer(3,false).timeout
+	$CostumerTimer.start()
 func object_placed(pos,object : Node):
 	if object.has_method('update_area'):
 		object.update_area()
@@ -119,7 +154,7 @@ func location_reached(object,destination):
 	if object.has_method('use'):
 		object.use(destination)
 
-func notifier(text : String,transaction : int,pos : Vector2,viewport : String):
+func notifier(text : String,transaction : int,pos : Vector2,viewport : String, duration : float = 1):
 	var notif = notification_scene.instantiate()
 	if viewport == 'Kitchen':
 		notif.global_position = pos*(
@@ -129,7 +164,8 @@ func notifier(text : String,transaction : int,pos : Vector2,viewport : String):
 		notif.global_position = pos*(
 			counter_texture.get_rect().size/Vector2(counter_viewport.size)
 			)+counter_texture.position
-	
+	else:
+		notif.global_position = pos
 	if transaction > 0:
 		notif.text = str('+$','%.2f'%float(text))
 		Main.current_money += float(text)
@@ -142,6 +178,7 @@ func notifier(text : String,transaction : int,pos : Vector2,viewport : String):
 		update_money()
 	else:
 		notif.text = text
+	notif.duration = duration
 	add_child(notif)
 
 func update_money():
@@ -167,6 +204,11 @@ func deliver_pressed(costumer) -> void:
 			delivery.queue_free()
 	costumer.deliver(delivery_dictionaries,food)
 	deliveries_on_counter.clear()
+	if costumer.happy:
+		if !costumer_checked:
+			notifier(\"Costumer's credentials unchecked.\",0,Vector2(864,465),'',2)
+			notifier(str(current_penalty),-1,Vector2(864,505),'',2)
+			current_penalty *= penalty_multiplier
 
 
 func _on_manual_pressed() -> void:
@@ -195,6 +237,43 @@ viewport_path = NodePath("Counter")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1ij6"]
 size = Vector2(1149, 10)
+
+[sub_resource type="Animation" id="Animation_l8uiq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t1d13"]
+resource_name = "fade"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0yn5d"]
+_data = {
+&"RESET": SubResource("Animation_l8uiq"),
+&"fade": SubResource("Animation_t1d13")
+}
 
 [node name="Main" type="Node2D" unique_id=683136695]
 process_mode = 1
@@ -256,7 +335,7 @@ viewport = NodePath("../../KitchenTexture")
 position = Vector2(500, 250)
 
 [node name="MolinilloCosmico" parent="Kitchen" unique_id=1948065212 instance=ExtResource("3_110u0")]
-position = Vector2(650, 250)
+position = Vector2(650, 245.4)
 
 [node name="Cazo" parent="Kitchen" unique_id=1558461374 node_paths=PackedStringArray("viewport") instance=ExtResource("1_4j8f0")]
 position = Vector2(400, 400)
@@ -296,18 +375,22 @@ type = "Takeout"
 position = Vector2(850, 550)
 extra = "Vanilla"
 price = 20.0
+color = Color(1, 1, 0.33333334, 1)
 
 [node name="Jengibre" parent="Kitchen" unique_id=1168023916 groups=["Extras"] instance=ExtResource("9_bg1y3")]
 position = Vector2(1000, 550)
 extra = "Ginger"
+color = Color(1, 0.81960785, 0.5058824, 1)
 
 [node name="Pimienta" parent="Kitchen" unique_id=328865068 groups=["Extras"] instance=ExtResource("9_bg1y3")]
 position = Vector2(1000, 300)
 extra = "Pepper"
+color = Color(0.67806756, 0.12491188, 0, 1)
 
 [node name="Alcohol" parent="Kitchen" unique_id=368955226 groups=["Extras"] instance=ExtResource("9_bg1y3")]
 position = Vector2(850, 300)
 extra = "Alcohol"
+color = Color(0.77083933, 0.7708396, 0.7708392, 1)
 
 [node name="Trash" parent="Kitchen" unique_id=984570164 instance=ExtResource("10_rf8h8")]
 z_index = -1
@@ -337,9 +420,6 @@ position = Vector2(577.5, 516)
 shape = SubResource("RectangleShape2D_j1ij6")
 one_way_collision = true
 one_way_collision_margin = 5.0
-
-[node name="Costumer" parent="Counter" unique_id=584681569 instance=ExtResource("7_lx47b")]
-position = Vector2(576, 600)
 
 [node name="DialogueManager" parent="Counter" unique_id=366278506 instance=ExtResource("14_c6tu0")]
 offset_left = 50.0
@@ -412,11 +492,21 @@ offset_left = 1066.0
 offset_top = 88.0
 offset_right = 1066.0
 offset_bottom = 88.0
-scale_modifier = 30.0
+scale_modifier = 60.0
 metadata/_edit_use_anchors_ = true
 
 [node name="CostumerTimer" type="Timer" parent="." unique_id=609265534]
 one_shot = true
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1726886497]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=667831959]
+libraries/ = SubResource("AnimationLibrary_0yn5d")
+autoplay = &"fade"
 
 [connection signal="child_entered_tree" from="Counter" to="." method="_on_counter_child_entered_tree"]
 [connection signal="child_exiting_tree" from="Counter" to="." method="_on_counter_child_exiting_tree"]

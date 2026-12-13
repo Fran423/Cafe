@@ -22,6 +22,7 @@ func compress():
 	compressed += 1
 
 func use(destination : Node):
+	$AnimationPlayer.play("place")
 	if destination.name in ['MolinilloCosmico','MolinilloCafe'] and destination.current_coffee_amount >= destination.coffee_price_amount:
 		if coffee == '':
 			$Sprite.scale = Vector2(1,1)
@@ -40,3 +41,17 @@ func use(destination : Node):
 		else:
 			get_tree().current_scene.notifier('Already empty!',0,global_position,'Kitchen')
 		return_to_og_location()
+
+var mouse_mode : String = 'none'
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and !Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		if Geometry2D.is_point_in_polygon(event.position-global_position,$DraggingComponent.drag_area) and Main.object_dragged == null:
+			if mouse_mode != 'hover':
+				mouse_mode = 'hover'
+				$Sprite.material.set('shader_parameter/outline_color',Color.WHITE)
+				$Sprite.material.set('shader_parameter/outline_width',4)
+		else:
+			if mouse_mode != 'none':
+				mouse_mode = 'none'
+				$Sprite.material.set('shader_parameter/outline_color',Color.BLACK)
+				$Sprite.material.set('shader_parameter/outline_width',2)

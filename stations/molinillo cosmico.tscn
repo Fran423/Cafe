@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://c0i1ykdu8755a"]
 
 [ext_resource type="Script" uid="uid://bix7h3j1vya74" path="res://stations/molinillo cosmico.gd" id="1_eey3b"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="1_wa26c"]
 [ext_resource type="AudioStream" uid="uid://dbv3x246be6ff" path="res://sfx/sand-walk-106366.mp3" id="2_hy62n"]
-[ext_resource type="Texture2D" uid="uid://b0xti71xcgueu" path="res://stations/coffee_dropper.png" id="3_6j1s4"]
-[ext_resource type="Texture2D" uid="uid://do5726pmru2rn" path="res://stations/coffee_dropper_fill.png" id="4_71ljf"]
+[ext_resource type="Texture2D" uid="uid://mf5seoynxnsw" path="res://stations/cosmic_dropper_fill.png" id="2_wa26c"]
+[ext_resource type="Texture2D" uid="uid://58urfakg73qa" path="res://stations/cosmic_dropper.png" id="3_bjwko"]
 [ext_resource type="Texture2D" uid="uid://b3irun6pd4a37" path="res://stations/marker.png" id="5_wa26c"]
-[ext_resource type="Texture2D" uid="uid://vsdoioqddels" path="res://stations/warn.png" id="6_bjwko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wa26c"]
+shader = ExtResource("1_wa26c")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/alpha_threshold = 0.50000002375
+shader_parameter/eight_way = true
+shader_parameter/softness = 0.5
+shader_parameter/active = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bjwko"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6ctqh"]
 random_pitch = 1.0594631
@@ -14,34 +26,10 @@ stream_0/stream = ExtResource("2_hy62n")
 
 [sub_resource type="Animation" id="Animation_j80gk"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AmountMarker/Warn:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_4pm45"]
 resource_name = "Warn"
 loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AmountMarker/Warn:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1qy3f"]
 _data = {
@@ -52,6 +40,14 @@ _data = {
 [node name="MolinilloCosmico" type="Node2D" unique_id=188922893]
 z_index = -1
 script = ExtResource("1_eey3b")
+
+[node name="GrinderTexture" type="TextureRect" parent="." unique_id=341919990]
+material = SubResource("ShaderMaterial_wa26c")
+offset_left = -80.0
+offset_top = -253.0
+offset_right = 81.0
+offset_bottom = 87.0
+texture = SubResource("ViewportTexture_bjwko")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=929716858]
 visible = false
@@ -65,30 +61,6 @@ color = Color(0, 0, 0.7294118, 1)
 stream = SubResource("AudioStreamRandomizer_6ctqh")
 bus = &"SFX"
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=586533220]
-offset_left = -72.0
-offset_top = -328.0
-offset_right = 72.0
-offset_bottom = 48.0
-value = 50.0
-fill_mode = 3
-nine_patch_stretch = true
-stretch_margin_left = 16
-stretch_margin_top = 16
-stretch_margin_right = 16
-stretch_margin_bottom = 16
-texture_under = ExtResource("3_6j1s4")
-texture_progress = ExtResource("4_71ljf")
-tint_under = Color(1.4920532e-06, 0, 0.52098125, 1)
-tint_progress = Color(0, 0, 0.7294118, 1)
-
-[node name="Label" type="Label" parent="." unique_id=1715368694]
-offset_left = -24.0
-offset_top = -32.0
-offset_right = 30.0
-offset_bottom = -9.0
-text = "cosmic"
-
 [node name="AmountMarker" type="TextureRect" parent="." unique_id=1225627656]
 offset_left = -80.0
 offset_right = 80.0
@@ -96,15 +68,34 @@ offset_bottom = 8.0
 texture = ExtResource("5_wa26c")
 stretch_mode = 1
 
-[node name="Warn" type="TextureRect" parent="AmountMarker" unique_id=2031940173]
-visible = false
-layout_mode = 0
-offset_left = 70.0
-offset_top = -43.0
-offset_right = 90.0
-offset_bottom = -3.0
-texture = ExtResource("6_bjwko")
-stretch_mode = 1
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=558324298]
 libraries/ = SubResource("AnimationLibrary_1qy3f")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1287827046]
+transparent_bg = true
+size = Vector2i(161, 340)
+
+[node name="ProgressTexture" type="TextureRect" parent="SubViewport" unique_id=1131084124]
+offset_left = 26.0
+offset_top = 52.0
+offset_right = 132.0
+offset_bottom = 268.0
+texture = ExtResource("2_wa26c")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=1833969022]
+texture_repeat = 2
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 150.0
+offset_bottom = 314.0
+step = 0.5
+value = 100.0
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 46
+stretch_margin_top = 46
+stretch_margin_right = 46
+stretch_margin_bottom = 46
+texture_under = ExtResource("3_bjwko")

@@ -26,15 +26,6 @@ width = 6.0
 default_color = Color(0, 0, 0, 1)
 end_cap_mode = 1
 
-[node name="Label" type="Label" parent="." unique_id=666724340]
-offset_left = -48.0
-offset_top = 68.0
-offset_right = 48.0
-offset_bottom = 113.0
-theme_override_font_sizes/font_size = 32
-text = "12:00"
-horizontal_alignment = 1
-
 [node name="Ticking" type="AudioStreamPlayer" parent="." unique_id=1652169960]
 stream = SubResource("AudioStreamRandomizer_cqx04")
 volume_db = -5.0

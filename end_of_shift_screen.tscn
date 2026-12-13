@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://b2ojasn4do6ol"]
+
+[ext_resource type="Script" uid="uid://7vyfuivqp8bv" path="res://end_of_shift_screen.gd" id="1_isniu"]
+[ext_resource type="Theme" uid="uid://btmy4areuidnc" path="res://themes/base theme.tres" id="1_mfcoh"]
+[ext_resource type="AudioStream" uid="uid://ck2pikf1uylsa" path="res://sfx/typing.mp3" id="3_xjufx"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cj0x5"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("3_xjufx")
+
+[node name="EndOfShiftScreen" type="Control" unique_id=719327582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_isniu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=651063725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="." unique_id=1559248612]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 59.0
+offset_right = 246.0
+offset_bottom = 471.0
+theme_override_constants/separation = 16
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="VBoxContainer4" unique_id=662454113]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Days" type="Label" parent="VBoxContainer4/VBoxContainer4" unique_id=1393838181]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Day number:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Upgrades" type="Label" parent="VBoxContainer4/VBoxContainer4" unique_id=1307679329]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Upgrades owned:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label3" type="Label" parent="VBoxContainer4" unique_id=2002140191]
+layout_mode = 2
+theme = ExtResource("1_mfcoh")
+text = "###################"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer4" unique_id=225548175]
+layout_mode = 2
+theme = ExtResource("1_mfcoh")
+theme_override_constants/separation = 12
+
+[node name="Costumers" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=73211871]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Total costumers:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Served" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=1532730481]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Costumers served:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="TimeSpent" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=219966040]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Time spent per costumer:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Contentment" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=1215233414]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Costumer contentment:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label" type="Label" parent="VBoxContainer4" unique_id=306316473]
+layout_mode = 2
+theme = ExtResource("1_mfcoh")
+text = "###################"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer4" unique_id=1505599835]
+layout_mode = 2
+theme = ExtResource("1_mfcoh")
+theme_override_constants/separation = 12
+
+[node name="Penalties" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=1794325584]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Rule break penalties:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="MoneyGained" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=1248236501]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Total money gained"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="MoneyLost" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=2018079518]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Total money lost:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label2" type="Label" parent="VBoxContainer4" unique_id=660331368]
+layout_mode = 2
+theme = ExtResource("1_mfcoh")
+text = "###################"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer4" unique_id=266055337]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Performance" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=944243137]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Performance grade:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="PerformanceBonus" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=1783595114]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Performance bonus:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="PerformanceBonus2" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=1621304497]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_mfcoh")
+text = "Final Balance:"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Typing" type="AudioStreamPlayer" parent="." unique_id=1680688345]
+stream = SubResource("AudioStreamRandomizer_cj0x5")

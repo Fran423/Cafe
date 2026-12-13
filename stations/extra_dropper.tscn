@@ -1,10 +1,24 @@
 [gd_scene format=3 uid="uid://dquqbsdbllqsq"]
 
 [ext_resource type="Script" uid="uid://dp663iah0br1t" path="res://stations/extra_dropper.gd" id="1_06w6y"]
-[ext_resource type="Texture2D" uid="uid://b0xti71xcgueu" path="res://stations/coffee_dropper.png" id="2_4fowv"]
-[ext_resource type="Texture2D" uid="uid://do5726pmru2rn" path="res://stations/coffee_dropper_fill.png" id="3_cp1sy"]
+[ext_resource type="Texture2D" uid="uid://cr7rtchn6tv3p" path="res://stations/extra.png" id="2_4fowv"]
+[ext_resource type="Shader" uid="uid://bvnmwagfuu0do" path="res://stations/extra_dropper.gdshader" id="2_cp1sy"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="2_df5vs"]
 [ext_resource type="Texture2D" uid="uid://b3irun6pd4a37" path="res://stations/marker.png" id="4_df5vs"]
 [ext_resource type="Texture2D" uid="uid://vsdoioqddels" path="res://stations/warn.png" id="5_ckpcv"]
+[ext_resource type="Texture2D" uid="uid://btwmw5b8njtee" path="res://stations/extra_dropper.png" id="5_cp1sy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckpcv"]
+shader = ExtResource("2_df5vs")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.000000095
+shader_parameter/alpha_threshold = 0.50000002375
+shader_parameter/eight_way = true
+shader_parameter/softness = 0.5
+shader_parameter/active = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cp1sy"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="Animation" id="Animation_j80gk"]
 length = 0.001
@@ -43,41 +57,81 @@ _data = {
 &"Warn": SubResource("Animation_4pm45")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_df5vs"]
+shader = ExtResource("2_cp1sy")
+shader_parameter/water_color_1 = Color(0.6, 0.6, 0.7882353, 1)
+shader_parameter/water_color_2 = Color(1, 1, 1, 1)
+shader_parameter/water_level_percentage = 0.39600001881
+shader_parameter/wave_frequency_1 = 4.89600018506
+shader_parameter/wave_amplitude_1 = 0.0810000038475
+shader_parameter/wave_frequency_2 = 5.302000204345
+shader_parameter/wave_amplitude_2 = 0.0770000036575
+shader_parameter/alpha = 0.0
+shader_parameter/starting_point = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_df5vs"]
+atlas = ExtResource("5_cp1sy")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckpcv"]
+atlas = ExtResource("5_cp1sy")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wdr3"]
+atlas = ExtResource("5_cp1sy")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf11h"]
+atlas = ExtResource("5_cp1sy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nyq08"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_df5vs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckpcv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wdr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf11h")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="ExtraDropper" type="Node2D" unique_id=1510306549]
 script = ExtResource("1_06w6y")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=342876036]
-offset_left = -56.0
-offset_top = -176.0
-offset_right = 56.0
-color = Color(0.43529412, 0, 0.39215687, 1)
+[node name="DropperTexture" type="TextureRect" parent="." unique_id=1554869159]
+material = SubResource("ShaderMaterial_ckpcv")
+offset_left = -72.0
+offset_top = -232.0
+offset_right = 72.0
+offset_bottom = 9.0
+texture = SubResource("ViewportTexture_cp1sy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1365661866]
+offset_left = -58.0
+offset_top = -155.0
+offset_right = 58.0
+color = Color(1, 1, 1, 0)
 
 [node name="Label" type="Label" parent="." unique_id=2093389425]
 offset_left = -56.0
-offset_top = -40.0
+offset_top = 8.0
 offset_right = 56.0
-offset_bottom = -17.0
+offset_bottom = 31.0
 text = "hi"
 horizontal_alignment = 1
 
 [node name="NotifierMark" type="Marker2D" parent="." unique_id=577359647]
 position = Vector2(0, -80)
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1379320413]
-offset_left = -56.0
-offset_top = -176.0
-offset_right = 56.0
-step = 0.5
-fill_mode = 3
-nine_patch_stretch = true
-stretch_margin_left = 16
-stretch_margin_top = 16
-stretch_margin_right = 16
-stretch_margin_bottom = 16
-texture_under = ExtResource("2_4fowv")
-texture_progress = ExtResource("3_cp1sy")
-tint_under = Color(1, 1, 1, 0.5176471)
-tint_progress = Color(0.49, 0.49, 0.49, 0.30588236)
 
 [node name="AmountMarker" type="TextureRect" parent="." unique_id=213035212]
 offset_left = -64.0
@@ -98,3 +152,34 @@ stretch_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2031672356]
 libraries/ = SubResource("AnimationLibrary_5wdr3")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=493792059]
+transparent_bg = true
+size = Vector2i(144, 241)
+
+[node name="FluidLeftMarker" type="ColorRect" parent="SubViewport" unique_id=688142378]
+material = SubResource("ShaderMaterial_df5vs")
+offset_left = 22.0
+offset_top = 112.0
+offset_right = 122.0
+offset_bottom = 185.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=1379320413]
+offset_left = 16.0
+offset_top = 76.0
+offset_right = 128.0
+offset_bottom = 231.0
+step = 0.5
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 50
+stretch_margin_top = 50
+stretch_margin_right = 50
+stretch_margin_bottom = 50
+texture_under = ExtResource("2_4fowv")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="SubViewport" unique_id=380130051]
+position = Vector2(72, 48)
+sprite_frames = SubResource("SpriteFrames_nyq08")
+frame = 3
+frame_progress = 1.0

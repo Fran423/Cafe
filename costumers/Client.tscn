@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvbhlfhtm5nug"]
 
-[ext_resource type="Script" uid="uid://bilxjjyrb8r7s" path="res://client.gd" id="1_dsyj5"]
+[ext_resource type="Script" uid="uid://bilxjjyrb8r7s" path="res://costumers/client.gd" id="1_dsyj5"]
 [ext_resource type="Texture2D" uid="uid://5vt1d75mesnl" path="res://costumers/Gambling man/body.png" id="3_76nni"]
 [ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="3_gx7ox"]
 [ext_resource type="AudioStream" uid="uid://dsle32nl8juo0" path="res://sfx/2-132. Sfx - Sparkle Impact.mp3" id="5_5crva"]

@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://btmy4areuidnc"]
+
+[ext_resource type="FontFile" uid="uid://cfe2py8i2h4qd" path="res://fonts/kiwisoda/KiwiSoda.ttf" id="1_5ronn"]
+
+[resource]
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("1_5ronn")

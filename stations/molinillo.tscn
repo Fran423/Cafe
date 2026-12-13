@@ -2,10 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dgtkt0xvurysp" path="res://stations/molinillo.gd" id="1_6a4ke"]
 [ext_resource type="Texture2D" uid="uid://b0xti71xcgueu" path="res://stations/coffee_dropper.png" id="2_vv56k"]
-[ext_resource type="Texture2D" uid="uid://do5726pmru2rn" path="res://stations/coffee_dropper_fill.png" id="3_0rr25"]
 [ext_resource type="AudioStream" uid="uid://bjcq66s7mp2kf" path="res://sfx/pepper-46677.mp3" id="4_tvgpk"]
+[ext_resource type="Texture2D" uid="uid://dmx12gupejw0q" path="res://stations/coffee_dropper_fill.png" id="5_4pm45"]
 [ext_resource type="Texture2D" uid="uid://b3irun6pd4a37" path="res://stations/marker.png" id="5_j80gk"]
 [ext_resource type="Texture2D" uid="uid://vsdoioqddels" path="res://stations/warn.png" id="6_4pm45"]
+[ext_resource type="Shader" uid="uid://darqr7xkos7uv" path="res://outline.gdshader" id="7_4pm45"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlv1g"]
+shader = ExtResource("7_4pm45")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.0
+shader_parameter/alpha_threshold = 0.50000002375
+shader_parameter/eight_way = true
+shader_parameter/softness = 0.5
+shader_parameter/active = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jpyyy"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ghu3n"]
 random_pitch = 1.0594631
@@ -53,6 +66,14 @@ _data = {
 z_index = -1
 script = ExtResource("1_6a4ke")
 
+[node name="GrinderTexture" type="TextureRect" parent="." unique_id=1287301724]
+material = SubResource("ShaderMaterial_jlv1g")
+offset_left = -80.0
+offset_top = -253.0
+offset_right = 81.0
+offset_bottom = 87.0
+texture = SubResource("ViewportTexture_jpyyy")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=929716858]
 visible = false
 offset_left = -72.0
@@ -64,23 +85,6 @@ color = Color(0.46673077, 0.2050775, 0.01586818, 1)
 [node name="AudioGrindGrains" type="AudioStreamPlayer" parent="." unique_id=898041278]
 stream = SubResource("AudioStreamRandomizer_ghu3n")
 bus = &"SFX"
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1719781807]
-offset_left = -72.0
-offset_top = -328.0
-offset_right = 72.0
-offset_bottom = 48.0
-step = 0.5
-fill_mode = 3
-nine_patch_stretch = true
-stretch_margin_left = 16
-stretch_margin_top = 16
-stretch_margin_right = 16
-stretch_margin_bottom = 16
-texture_under = ExtResource("2_vv56k")
-texture_progress = ExtResource("3_0rr25")
-tint_under = Color(0.46666667, 0.20392157, 0.015686275, 1)
-tint_progress = Color(0.46666667, 0.20392157, 0.015686275, 1)
 
 [node name="AmountMarker" type="TextureRect" parent="." unique_id=1400419174]
 offset_left = -80.0
@@ -94,18 +98,40 @@ stretch_mode = 1
 visible = false
 layout_mode = 0
 offset_left = 70.0
-offset_top = -43.0
+offset_top = -53.0
 offset_right = 90.0
-offset_bottom = -3.0
+offset_bottom = -13.0
 texture = ExtResource("6_4pm45")
 stretch_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=947689241]
 libraries/ = SubResource("AnimationLibrary_jlv1g")
 
-[node name="Label" type="Label" parent="." unique_id=426310818]
-offset_left = -24.0
-offset_top = -32.0
-offset_right = 30.0
-offset_bottom = -9.0
-text = "coffee"
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1358216819]
+transparent_bg = true
+size = Vector2i(161, 340)
+
+[node name="ProgressTexture" type="TextureRect" parent="SubViewport" unique_id=777698744]
+offset_left = 27.0
+offset_top = 47.0
+offset_right = 133.0
+offset_bottom = 263.0
+texture = ExtResource("5_4pm45")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SubViewport" unique_id=1719781807]
+texture_repeat = 2
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 151.0
+offset_bottom = 309.0
+step = 0.5
+value = 100.0
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 46
+stretch_margin_top = 46
+stretch_margin_right = 46
+stretch_margin_bottom = 46
+texture_under = ExtResource("2_vv56k")

@@ -31,6 +31,7 @@ var food_ordered : Array = [
 var cards_scene : PackedScene = load('uid://lq4ggl27d7lh')
 var legit : bool
 var card : Node
+var happy : bool
 var credentials_given : bool = false
 var credentials_rejected : bool = false
 var dialogues_said : Array[String]
@@ -292,17 +293,19 @@ func next_bubble(dialogue : Dictionary):
 
 func leave_rejected():
 	$Button.disabled = true
-	get_tree().current_scene.costumer_left(self,false)
+	
 	await get_tree().create_timer(1.2,false).timeout
 	create_tween().tween_property(self,'position:x',-600,1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	await get_tree().create_timer(2,false).timeout
+	await get_tree().create_timer(1.5,false).timeout
+	get_tree().current_scene.costumer_left(self,false)
 	queue_free()
 func leave_served():
 	$Button.disabled = true
-	get_tree().current_scene.costumer_left(self,true)
+	
 	await get_tree().create_timer(1.2,false).timeout
 	create_tween().tween_property(self,'position:x',1752,1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	await get_tree().create_timer(2,false).timeout
+	await get_tree().create_timer(1.5,false).timeout
+	get_tree().current_scene.costumer_left(self,true)
 	queue_free()
 
 func give_credentials():
@@ -328,9 +331,11 @@ func deliver(orders : Array[Dictionary],food : Array):
 	$Button.material.set_shader_parameter('active',false)
 	if orders.is_empty() and food.is_empty():
 		next_dialogue('leave rejected')
+		happy = false
 		change_sprite('angry')
 		$AudioReject.play()
 	else:
+		happy = true
 		var mark : bool = grade(orders,food)
 		if mark:
 			next_dialogue('leave good')
