@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://wc03qpl50dwh"
+path="res://.godot/imported/2-144. Sfx - Tick.mp3-448720dbdab236382d2f8cf22af2c5e6.mp3str"
+
+[deps]
+
+source_file="res://sfx/2-144. Sfx - Tick.mp3"
+dest_files=["res://.godot/imported/2-144. Sfx - Tick.mp3-448720dbdab236382d2f8cf22af2c5e6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

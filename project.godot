@@ -13,6 +13,7 @@ config_version=5
 config/name="Cafe"
 run/main_scene="uid://bv35xih2ylybd"
 config/features=PackedStringArray("4.6", "Mobile")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
 
 [audio]
@@ -42,6 +43,10 @@ Extras=""
 Buyables=""
 Credentials=""
 
+[gui]
+
+theme/default_font_antialiasing=2
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
@@ -51,3 +56,4 @@ Credentials=""
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

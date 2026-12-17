@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bfu0pr0jo3vf2" path="res://order_panel.tscn" id="16_nvif3"]
 [ext_resource type="AudioStream" uid="uid://wqb0nq856voy" path="res://music/Y2Mate.st - SUPER DANGANRONPA 2 OST 1-07 Re_ Beautiful Morning.mp3" id="18_spsx7"]
 [ext_resource type="PackedScene" uid="uid://wn0xs5ja0sxo" path="res://devtools/time_stopper.tscn" id="20_l8uiq"]
+[ext_resource type="PackedScene" uid="uid://srvayhsgtunu" path="res://devtools/day_ender.tscn" id="20_t1d13"]
 
 [sub_resource type="GDScript" id="GDScript_4j8f0"]
 script/source = "extends Node2D
@@ -31,6 +32,15 @@ script/source = "extends Node2D
 @onready var notification_scene : PackedScene = load('uid://d2so5cfrqepcj')
 @onready var order_scene : PackedScene = load('uid://udlj6jf2fjyk')
 var result_screen_uid : String = 'uid://b2ojasn4do6ol'
+var bg_normal_track_uid : String = 'uid://wqb0nq856voy'
+
+var mandatory_costumers : Array = [
+	'Karen'
+]
+
+@export var costumer_starting_probability = 0.1
+@export var costumer_probability_addup = 0.05
+var costumer_probability = 0.1
 
 var closing_time : float = 300 #in seconds
 var current_time : float = 0 #in seconds
@@ -55,6 +65,13 @@ func _process(delta: float) -> void:
 	if current_time >= closing_time and !closed:
 		close_shop()
 		
+func change_bg_music(track_uid : String = bg_normal_track_uid):
+	var music = load(track_uid)
+	$Music.stop()
+	$Music.stream = music
+	$Music.play()
+
+
 
 func close_shop():
 	closed = true
@@ -82,9 +99,28 @@ func costumer_left(costumer,happy):
 		$CostumerTimer.start()
 
 func spawn_costumer():
-	var costumer_instance = costumer_scene.instantiate()
-	costumer_instance.global_position = Vector2(576,600)
-	counter_viewport.add_child(costumer_instance)
+	Main.daily_stats['Total costumers'] += 1
+	var number_rolled = randf_range(0,1)
+	print(number_rolled)
+	if number_rolled < costumer_probability:
+		print('special costumer spawned!')
+		var costumer = mandatory_costumers.pick_random()
+		mandatory_costumers.erase(costumer)
+		costumer_probability = costumer_starting_probability*mandatory_costumers.size()
+		var costumer_instance = costumer_scene
+		match costumer:
+			'Ton':
+				costumer_instance = load('uid://mmq2oo5u7oxf')
+			'Karen':
+				costumer_instance = load('uid://dth3e1o3j6pyo')
+		costumer_instance = costumer_instance.instantiate()
+		costumer_instance.global_position = Vector2(576,600)
+		counter_viewport.add_child(costumer_instance)
+	else:
+		costumer_probability += costumer_probability_addup*mandatory_costumers.size()
+		var costumer_instance = costumer_scene.instantiate()
+		costumer_instance.global_position = Vector2(576,600)
+		counter_viewport.add_child(costumer_instance)
 
 func new_costumer_on_counter(costumer):
 	current_costumer = costumer
@@ -92,6 +128,7 @@ func new_costumer_on_counter(costumer):
 func _ready() -> void:
 	$OrderPanel.connect('orders_finished',spawn_orders)
 	Main.connect('object_placed',object_placed)
+	update_money()
 	await get_tree().create_timer(3,false).timeout
 	$CostumerTimer.start()
 func object_placed(pos,object : Node):
@@ -154,7 +191,7 @@ func location_reached(object,destination):
 	if object.has_method('use'):
 		object.use(destination)
 
-func notifier(text : String,transaction : int,pos : Vector2,viewport : String, duration : float = 1):
+func notifier(text : String,transaction : int,pos : Vector2,viewport : String, duration : float = 1, origin : String = 'payment'):
 	var notif = notification_scene.instantiate()
 	if viewport == 'Kitchen':
 		notif.global_position = pos*(
@@ -166,15 +203,21 @@ func notifier(text : String,transaction : int,pos : Vector2,viewport : String, d
 			)+counter_texture.position
 	else:
 		notif.global_position = pos
+	
+	
 	if transaction > 0:
 		notif.text = str('+$','%.2f'%float(text))
 		Main.current_money += float(text)
 		notif.modulate = Color(0.28, 1.0, 0.255, 1.0)
+		Main.daily_stats[\"Total money gained\"] += float(text)
 		update_money()
 	elif transaction < 0:
 		notif.text = str('-$','%.2f'%float(text))
 		notif.modulate = Color(0.973, 0.0, 0.176, 1.0)
 		Main.current_money -= float(text)
+		if origin == 'punishment':
+			Main.daily_stats[\"Rule break penalties\"] += float(text)
+		Main.daily_stats[\"Total money lost\"] += float(text)
 		update_money()
 	else:
 		notif.text = text
@@ -207,7 +250,7 @@ func deliver_pressed(costumer) -> void:
 	if costumer.happy:
 		if !costumer_checked:
 			notifier(\"Costumer's credentials unchecked.\",0,Vector2(864,465),'',2)
-			notifier(str(current_penalty),-1,Vector2(864,505),'',2)
+			notifier(str(current_penalty),-1,Vector2(864,505),'',2,'punishment')
 			current_penalty *= penalty_multiplier
 
 
@@ -278,6 +321,7 @@ _data = {
 [node name="Main" type="Node2D" unique_id=683136695]
 process_mode = 1
 script = SubResource("GDScript_4j8f0")
+costumer_starting_probability = 0.2
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=144652562]
 offset_right = 1152.0
@@ -469,7 +513,7 @@ visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1203803426]
 stream = ExtResource("18_spsx7")
-volume_db = -15.0
+volume_db = -12.0
 autoplay = true
 
 [node name="FastForward" parent="." unique_id=979333629 instance=ExtResource("16_c76g0")]
@@ -494,6 +538,12 @@ offset_right = 1066.0
 offset_bottom = 88.0
 scale_modifier = 60.0
 metadata/_edit_use_anchors_ = true
+
+[node name="TimeStop" parent="." unique_id=1259293687 instance=ExtResource("20_t1d13")]
+offset_left = 1081.0
+offset_top = 170.0
+offset_right = 1081.0
+offset_bottom = 170.0
 
 [node name="CostumerTimer" type="Timer" parent="." unique_id=609265534]
 one_shot = true

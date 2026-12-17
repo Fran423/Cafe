@@ -10,6 +10,7 @@ var patience_running : bool = false
 var max_patience : float = 40
 var patience_threshold : float = 35
 var patience_left : float = 40
+var time_taken : float
 
 var shaking : bool = false
 var shaking_intensity : float = 1.5
@@ -260,6 +261,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if patience_running:
+		time_taken += delta
 		patience_left -= delta
 		if patience_left <= -0.1:
 			deliver([],[])
@@ -301,7 +303,7 @@ func leave_rejected():
 	queue_free()
 func leave_served():
 	$Button.disabled = true
-	
+	Main.daily_stats["Time spent per costumer"].append(time_taken)
 	await get_tree().create_timer(1.2,false).timeout
 	create_tween().tween_property(self,'position:x',1752,1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	await get_tree().create_timer(1.5,false).timeout
@@ -335,6 +337,7 @@ func deliver(orders : Array[Dictionary],food : Array):
 		change_sprite('angry')
 		$AudioReject.play()
 	else:
+		Main.daily_stats['Costumers served'] += 1
 		happy = true
 		var mark : bool = grade(orders,food)
 		if mark:
@@ -373,18 +376,22 @@ func grade(order_delivered : Array[Dictionary], food_delivered : Array) -> bool:
 			if order_delivered[i]['coffee'].count(x) != perfect_order[i]['coffee'].count(x):
 				price_paid = 0
 				pay(price_paid)
+				Main.daily_stats["Costumer contentment"].append(0)
 				return false
 		if perfect_order[i]['type'] != order_delivered[i]['type']:
 			price_paid = 0
 			pay(price_paid)
+			Main.daily_stats["Costumer contentment"].append(0)
 			return false
 		for x in perfect_order[i]['extras']:
 			if order_delivered[i]['extras'].count(x) != perfect_order[i]['extras'].count(x):
 				price_paid = 0
 				pay(price_paid)
+				Main.daily_stats["Costumer contentment"].append(0)
 				return false
 	price_paid = final_price
 	pay(price_paid)
+	Main.daily_stats["Costumer contentment"].append(1)
 	return true
 
 func pay(price):

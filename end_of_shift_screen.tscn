@@ -2,12 +2,168 @@
 
 [ext_resource type="Script" uid="uid://7vyfuivqp8bv" path="res://end_of_shift_screen.gd" id="1_isniu"]
 [ext_resource type="Theme" uid="uid://btmy4areuidnc" path="res://themes/base theme.tres" id="1_mfcoh"]
+[ext_resource type="FontFile" uid="uid://cfe2py8i2h4qd" path="res://fonts/kiwisoda/KiwiSoda.ttf" id="2_cj0x5"]
+[ext_resource type="Texture2D" uid="uid://cxv7v4hkbvopo" path="res://placeholder.jpg" id="2_rc37t"]
 [ext_resource type="AudioStream" uid="uid://ck2pikf1uylsa" path="res://sfx/typing.mp3" id="3_xjufx"]
+[ext_resource type="AudioStream" uid="uid://c5jwr0gwdk7a5" path="res://addons/2-015. Sfx - Bit Collect.mp3" id="5_gsuv5"]
+[ext_resource type="AudioStream" uid="uid://dsle32nl8juo0" path="res://sfx/2-132. Sfx - Sparkle Impact.mp3" id="5_noid2"]
+[ext_resource type="AudioStream" uid="uid://wc03qpl50dwh" path="res://sfx/2-144. Sfx - Tick.mp3" id="6_ai4ag"]
+[ext_resource type="Shader" uid="uid://cjismdq7kqm51" path="res://wave.gdshader" id="8_22k1y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rc37t"]
+shader = ExtResource("8_22k1y")
+shader_parameter/horizontal = true
+shader_parameter/reverse = true
+shader_parameter/wave_size = 0.066
+shader_parameter/wave_freq = 0.075
+shader_parameter/cutoff = 0.0
+
+[sub_resource type="Theme" id="Theme_gsuv5"]
+Label/font_sizes/font_size = 20
+Label/fonts/font = ExtResource("2_cj0x5")
+RichTextLabel/font_sizes/normal_font_size = 20
+RichTextLabel/fonts/normal_font = ExtResource("2_cj0x5")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cj0x5"]
-random_pitch = 1.122462
+random_pitch = 1.1892071
 streams_count = 1
 stream_0/stream = ExtResource("3_xjufx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_noid2"]
+streams_count = 1
+stream_0/stream = ExtResource("6_ai4ag")
+
+[sub_resource type="Animation" id="Animation_nonmd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mode")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Stats"]
+}
+
+[sub_resource type="Animation" id="Animation_qtgby"]
+resource_name = "finish"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parallax2D/ColorRect2:material:shader_parameter/cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.65, -0.25, 0, 0.25, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.7)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parallax2D/ColorRect2:material:shader_parameter/wave_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.066, -0.25, 0, 0.25, 0, 1.2, 0, 0, 0, 0, 0.066, -0.25, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer4:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rc37t"]
+resource_name = "open"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parallax2D/ColorRect2:material:shader_parameter/cutoff")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.13, 0.63, 0.65, -0.64, 0, 0, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer4:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(427, 0, 0, 0.13, -63.167, 48, -1.62, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 2)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Click to continue"]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Finished"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nonmd"]
+_data = {
+&"RESET": SubResource("Animation_nonmd"),
+&"finish": SubResource("Animation_qtgby"),
+&"open": SubResource("Animation_rc37t")
+}
 
 [node name="EndOfShiftScreen" type="Control" unique_id=719327582]
 layout_mode = 3
@@ -18,47 +174,73 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_isniu")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=651063725]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=581574109]
+modulate = Color(0.5489626, 0.5489626, 0.54896253, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 368.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_rc37t")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=777131098]
+repeat_size = Vector2(0, 604.885)
+autoscroll = Vector2(0, 70)
+
+[node name="ColorRect2" type="ColorRect" parent="Parallax2D" unique_id=1727831453]
+material = SubResource("ShaderMaterial_rc37t")
+offset_right = 1152.0
+offset_bottom = 648.0
 color = Color(0, 0, 0, 1)
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="." unique_id=1559248612]
-layout_mode = 0
-offset_left = 48.0
-offset_top = 59.0
-offset_right = 246.0
-offset_bottom = 471.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.0
+offset_top = -262.0
+offset_right = 149.00085
+offset_bottom = 262.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="VBoxContainer4" unique_id=662454113]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Days" type="Label" parent="VBoxContainer4/VBoxContainer4" unique_id=1393838181]
+[node name="Days" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer4" unique_id=1343817163]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Day number:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Upgrades" type="Label" parent="VBoxContainer4/VBoxContainer4" unique_id=1307679329]
+[node name="Upgrades" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer4" unique_id=1609209917]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Upgrades owned:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label3" type="Label" parent="VBoxContainer4" unique_id=2002140191]
+[node name="Label3" type="RichTextLabel" parent="VBoxContainer4" unique_id=915127836]
 layout_mode = 2
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "###################"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
@@ -67,42 +249,53 @@ layout_mode = 2
 theme = ExtResource("1_mfcoh")
 theme_override_constants/separation = 12
 
-[node name="Costumers" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=73211871]
+[node name="Costumers" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer" unique_id=247514451]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Total costumers:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Served" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=1532730481]
+[node name="Served" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer" unique_id=1433689834]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Costumers served:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="TimeSpent" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=219966040]
+[node name="TimeSpent" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer" unique_id=101971248]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Time spent per costumer:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Contentment" type="Label" parent="VBoxContainer4/VBoxContainer" unique_id=1215233414]
+[node name="Contentment" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer" unique_id=912993250]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Costumer contentment:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label" type="Label" parent="VBoxContainer4" unique_id=306316473]
+[node name="Label" type="RichTextLabel" parent="VBoxContainer4" unique_id=1563630182]
 layout_mode = 2
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "###################"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
@@ -111,34 +304,43 @@ layout_mode = 2
 theme = ExtResource("1_mfcoh")
 theme_override_constants/separation = 12
 
-[node name="Penalties" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=1794325584]
+[node name="Penalties" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer2" unique_id=1041599891]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Rule break penalties:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="MoneyGained" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=1248236501]
+[node name="MoneyGained" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer2" unique_id=1330479591]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Total money gained"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="MoneyLost" type="Label" parent="VBoxContainer4/VBoxContainer2" unique_id=2018079518]
+[node name="MoneyLost" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer2" unique_id=1429781604]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Total money lost:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label2" type="Label" parent="VBoxContainer4" unique_id=660331368]
+[node name="Label2" type="RichTextLabel" parent="VBoxContainer4" unique_id=191826584]
 layout_mode = 2
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "###################"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
@@ -146,29 +348,79 @@ visible_ratio = 0.0
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Performance" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=944243137]
+[node name="Performance" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer3" unique_id=1343739398]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Performance grade:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="PerformanceBonus" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=1783595114]
+[node name="PerformanceBonus" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer3" unique_id=952167526]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
 text = "Performance bonus:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="PerformanceBonus2" type="Label" parent="VBoxContainer4/VBoxContainer3" unique_id=1621304497]
+[node name="Taxes" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer3" unique_id=1839103862]
 layout_mode = 2
-size_flags_vertical = 6
-theme = ExtResource("1_mfcoh")
-text = "Final Balance:"
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
+text = "[color=RED]Taxes:"
+fit_content = true
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="FinalBalance" type="RichTextLabel" parent="VBoxContainer4/VBoxContainer3" unique_id=1853542173]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_gsuv5")
+bbcode_enabled = true
+text = "Final balance:"
+fit_content = true
 visible_characters = 0
 visible_ratio = 0.0
 
 [node name="Typing" type="AudioStreamPlayer" parent="." unique_id=1680688345]
 stream = SubResource("AudioStreamRandomizer_cj0x5")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Wing" type="AudioStreamPlayer" parent="." unique_id=1024959542]
+stream = ExtResource("5_noid2")
+bus = &"SFX"
+
+[node name="Ding" type="AudioStreamPlayer" parent="." unique_id=745023545]
+stream = ExtResource("5_gsuv5")
+bus = &"SFX"
+
+[node name="Tick" type="AudioStreamPlayer" parent="." unique_id=1530546375]
+stream = SubResource("AudioStreamRandomizer_noid2")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=667733888]
+libraries/ = SubResource("AnimationLibrary_nonmd")
+
+[node name="Label" type="Label" parent="." unique_id=56785266]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -23.0
+offset_right = 70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("1_mfcoh")
+text = "Click to continue"
+horizontal_alignment = 1
